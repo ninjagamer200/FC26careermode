@@ -668,6 +668,29 @@ function renderDashboard() {
     document.getElementById('nextOpponentName').innerText = 'Season Completed!';
   }
 
+  const seasonDone = !state.fixtures.some(f => !f.played);
+  const btnSimSeason = document.getElementById('btnSimSeason');
+  const btnPlayMatch = document.getElementById('btnPlayMatch');
+  const btnQuickSim = document.getElementById('btnQuickSim');
+  if (btnSimSeason) {
+    if (seasonDone) {
+      const nextStart = 2026 + state.seasonIndex + 1;
+      const nextEndShort = String(nextStart + 1).slice(-2);
+      const nextSeasonLabel = `${nextStart}/${nextEndShort}`;
+      btnSimSeason.innerHTML = `<i class="fa-solid fa-forward-step"></i> Advance to ${nextSeasonLabel}`;
+      btnSimSeason.style.borderColor = 'rgba(0, 255, 137, 0.75)';
+      btnSimSeason.style.color = '#00ff87';
+      btnSimSeason.style.background = 'rgba(0, 255, 137, 0.14)';
+    } else {
+      btnSimSeason.innerHTML = `<i class="fa-solid fa-forward"></i> Sim Rest of Season`;
+      btnSimSeason.style.borderColor = 'rgba(0, 240, 255, 0.4)';
+      btnSimSeason.style.color = 'var(--accent-cyan)';
+      btnSimSeason.style.background = '';
+    }
+  }
+  if (btnPlayMatch) btnPlayMatch.disabled = seasonDone;
+  if (btnQuickSim) btnQuickSim.disabled = seasonDone;
+
   // News Ticker
   const newsContainer = document.getElementById('dashboardNewsFeed');
   if (newsContainer) {
@@ -966,7 +989,11 @@ function renderTransfers() {
     const badgeEl = document.getElementById('incomingBidsCountBadge');
     if (!listEl) return;
 
-    const pendingOffers = state.incomingOffers.filter(o => o.status === 'PENDING');
+    const pendingOffers = state.incomingOffers.filter(o => {
+      if (o.status !== 'PENDING') return false;
+      const pl = state.players.find(p => p.id === o.playerId);
+      return pl && pl.clubId === state.myClubId && !pl.isLoaned;
+    });
     if (badgeEl) badgeEl.textContent = `${pendingOffers.length} Pending`;
 
     if (!pendingOffers.length) {
@@ -1031,8 +1058,12 @@ function renderTransfers() {
   if (!resultsContainer) return;
 
   // Ensure Secret GOAT Legends exist in state.players (hidden until their secret code is typed!)
+  const hasPlayerNamedOrId = (id, namePart, code) => {
+    if (Array.isArray(state.usedSecretCodes) && state.usedSecretCodes.includes(code)) return true;
+    return state.players.some(p => p.id === id || (p.name && p.name.toLowerCase().includes(namePart)));
+  };
   const ensureSecretLegends = () => {
-    if (!state.players.some(p => p.id === 'legend_cr7')) {
+    if (!hasPlayerNamedOrId('legend_cr7', 'cristiano ronaldo', 'OBRIGADOCR7')) {
       state.players.push({
         id: 'legend_cr7',
         name: 'Cristiano Ronaldo (Prime)',
@@ -1053,7 +1084,7 @@ function renderTransfers() {
         secretCode: 'OBRIGADOCR7'
       });
     }
-    if (!state.players.some(p => p.id === 'legend_messi')) {
+    if (!hasPlayerNamedOrId('legend_messi', 'lionel messi', 'GRACIASLEO')) {
       state.players.push({
         id: 'legend_messi',
         name: 'Lionel Messi (Prime)',
@@ -1074,7 +1105,7 @@ function renderTransfers() {
         secretCode: 'GRACIASLEO'
       });
     }
-    if (!state.players.some(p => p.id === 'legend_neymar')) {
+    if (!hasPlayerNamedOrId('legend_neymar', 'neymar jr', 'JOGABONITONEY')) {
       state.players.push({
         id: 'legend_neymar',
         name: 'Neymar Jr. (Prime)',
@@ -1106,6 +1137,7 @@ function renderTransfers() {
       // Un-unlocked Secret Legends (still in ICON_XI) ONLY appear when their exact secret code is typed.
       // Once bought (even if later sold to another club), they are searchable normally by name/club/pos and the code no longer unlocks them!
       if (p.isSecretLegend && p.clubId === 'ICON_XI') {
+        if (Array.isArray(state.usedSecretCodes) && state.usedSecretCodes.includes(p.secretCode)) return false;
         return cleanQuery === p.secretCode;
       }
       return (
@@ -1115,7 +1147,10 @@ function renderTransfers() {
       );
     });
 
-    resultsContainer.innerHTML = availablePlayers.map(p => {
+    const usedNotice = (Array.isArray(state.usedSecretCodes) && state.usedSecretCodes.includes(cleanQuery))
+      ? `<div style="padding:1rem;border-radius:10px;background:rgba(255,207,37,0.1);border:1px solid rgba(255,207,37,0.35);color:var(--accent-gold);font-size:0.86rem;font-weight:700;margin-bottom:0.6rem;">🔒 Secret code <strong>${cleanQuery}</strong> has already been redeemed in this career. Search by player name if they were sold to another club.</div>`
+      : '';
+    resultsContainer.innerHTML = usedNotice + availablePlayers.map(p => {
       const isLegend = Boolean(p.isSecretLegend && p.clubId === 'ICON_XI');
       const isUntouchable = !isLegend && typeof transferEngine !== 'undefined' && transferEngine.isUntouchableStar?.(p);
       const club = state.clubs.find(c => c.id === p.clubId);
@@ -1166,7 +1201,12 @@ function renderTransfers() {
           alert(`Insufficient Wage Budget! You need €${(player.wage / 1000).toFixed(0)}k/wk to afford ${player.name}'s wages (Current Wage Budget: €${(state.myClub.wageBudget / 1000).toFixed(0)}k/wk).`);
           return;
         }
+        state.usedSecretCodes = state.usedSecretCodes || [];
+        if (player.secretCode && !state.usedSecretCodes.includes(player.secretCode.toUpperCase())) {
+          state.usedSecretCodes.push(player.secretCode.toUpperCase());
+        }
         transferEngine.completeTransfer(player, fee, player.wage, 5);
+        state.repairSquadLineup?.();
         state.save();
         updateHeaderStats();
         renderSquadHub();
@@ -1194,7 +1234,7 @@ function renderTransfers() {
   renderPlayers();
 
   if (searchInput) {
-    searchInput.addEventListener('input', (e) => renderPlayers(e.target.value));
+    searchInput.oninput = (e) => renderPlayers(e.target.value);
   }
 }
 
@@ -1489,6 +1529,7 @@ function openIncomingOfferModal(offer) {
     state.acceptIncomingOffer(offer.id);
     modal.classList.remove('active');
     updateHeaderStats();
+    renderDashboard();
     renderSquadHub();
     renderTransfers();
   };
@@ -1497,6 +1538,7 @@ function openIncomingOfferModal(offer) {
     state.rejectIncomingOffer(offer.id);
     modal.classList.remove('active');
     updateHeaderStats();
+    renderDashboard();
     renderSquadHub();
     renderTransfers();
   };
@@ -1760,12 +1802,16 @@ function renderStandingsTable() {
 
   container.innerHTML = dataset.map((row, idx) => {
     const club = state.clubs.find(c => c.id === row.clubId) || row;
-    const isTop2 = idx < 2;
-    const is3rd4th = idx >= 2 && idx < 4;
+    const isUcl = idx < 4;
+    const isUel = idx >= 4 && idx < 6;
+    const isUecl = idx === 6;
+    const isRel = dataset.length >= 10 && idx >= dataset.length - 3;
 
     let qualBadge = '';
-    if (isTop2) qualBadge = `<span style="font-size:0.65rem; background:rgba(0,240,255,0.15); color:var(--accent-cyan); padding:2px 5px; border-radius:4px; margin-left:4px; font-weight:800;">UCL spot</span>`;
-    else if (is3rd4th) qualBadge = `<span style="font-size:0.65rem; background:rgba(255,159,67,0.15); color:#ff9f43; padding:2px 5px; border-radius:4px; margin-left:4px; font-weight:800;">UEL spot</span>`;
+    if (isUcl) qualBadge = `<span style="font-size:0.62rem; background:rgba(0,240,255,0.16); color:var(--accent-cyan); padding:2px 6px; border-radius:4px; margin-left:6px; font-weight:800; border:1px solid rgba(0,240,255,0.3);">UCL</span>`;
+    else if (isUel) qualBadge = `<span style="font-size:0.62rem; background:rgba(255,159,67,0.16); color:#ff9f43; padding:2px 6px; border-radius:4px; margin-left:6px; font-weight:800; border:1px solid rgba(255,159,67,0.3);">UEL</span>`;
+    else if (isUecl) qualBadge = `<span style="font-size:0.62rem; background:rgba(0,255,137,0.14); color:var(--accent-lime); padding:2px 6px; border-radius:4px; margin-left:6px; font-weight:800; border:1px solid rgba(0,255,137,0.28);">UECL</span>`;
+    else if (isRel) qualBadge = `<span style="font-size:0.62rem; background:rgba(255,59,48,0.16); color:#ff6b81; padding:2px 6px; border-radius:4px; margin-left:6px; font-weight:800; border:1px solid rgba(255,59,48,0.3);">REL</span>`;
 
     return `
       <tr class="${row.clubId === state.myClubId ? 'my-club' : ''}">
@@ -2517,8 +2563,8 @@ function openEndOfSeasonModal() {
   document.getElementById('eosLeaguePos').innerText = pos === 1 ? '🥇 #1 CHAMPION' : `#${pos} Place`;
   
   let euroStatus = 'UCL Qualified';
-  if (pos > 2 && pos <= 4) euroStatus = 'UEL Qualified';
-  else if (pos > 4) euroStatus = 'Domestic Cup';
+  if (pos > 4 && pos <= 6) euroStatus = 'UEL Qualified';
+  else if (pos > 6) euroStatus = 'Domestic Focus';
   document.getElementById('eosEuroQual').innerText = euroStatus;
 
   const prize = pos === 1 ? 40000000 : (pos <= 4 ? 25000000 : 15000000);
@@ -2561,12 +2607,21 @@ function openEndOfSeasonModal() {
         ${gbootText ? gbootText + '<br/>' : ''}
         ${motyText ? motyText + '<br/>' : ''}
         ⚡ <strong>Squad Development:</strong> Young players have gained +1 to +3 OVR attributes!<br/>
-        🌍 <strong>European Qualification:</strong> Top 2 (UCL) & 3rd-4th (UEL) slots sealed for ${nextSeasonLabel}.
+        🌍 <strong>European Qualification:</strong> Top 4 (UCL) & 5th-6th (UEL) slots sealed for ${nextSeasonLabel}.
       </div>
     `;
   }
 
   modal.classList.add('active');
+
+  const dismissEosModal = () => {
+    modal.classList.remove('active');
+    renderDashboard();
+  };
+  const btnEosClose = document.getElementById('endOfSeasonModalClose');
+  if (btnEosClose) btnEosClose.onclick = dismissEosModal;
+  const btnExplore = document.getElementById('btnExploreSeasonStats');
+  if (btnExplore) btnExplore.onclick = dismissEosModal;
 
   const btnConfirm = document.getElementById('btnStartNextSeasonConfirm');
   if (btnConfirm) {
@@ -3088,18 +3143,14 @@ function openIncomingOfferModal(offer) {
     const player = state.players.find(p => p.id === off.playerId);
     if (player) player.clubId = off.biddingClubId;
 
-    const sIdx = state.starters.findIndex(p => p.id === off.playerId);
-    if (sIdx !== -1) {
-      if (state.bench.length > 0) state.starters[sIdx] = state.bench.shift();
-      else state.starters.splice(sIdx, 1);
-    } else {
-      const bIdx = state.bench.findIndex(p => p.id === off.playerId);
-      if (bIdx !== -1) state.bench.splice(bIdx, 1);
-    }
+    state.starters = state.starters.filter(p => p.id !== off.playerId);
+    state.bench = state.bench.filter(p => p.id !== off.playerId);
+    state.repairSquadLineup?.();
 
-    // Remove offer from incomingOffers list and inbox
-    state.incomingOffers = state.incomingOffers.filter(o => o.id !== off.id);
+    // Remove ALL pending offers for this player so rival bids (e.g. Arsenal after selling to Barca) vanish immediately
+    state.incomingOffers = state.incomingOffers.filter(o => o.playerId !== off.playerId);
     state.inbox = state.inbox.filter(m => !(m.title.includes(off.playerName) || m.body.includes(off.playerName)));
+    state.save?.();
 
     state.news.unshift({
       headline: `🔴 DONE DEAL: ${off.playerName} sold to ${off.biddingClubName} for €${(off.bidAmount / 1000000).toFixed(1)}M!`,
