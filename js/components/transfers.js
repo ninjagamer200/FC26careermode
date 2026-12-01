@@ -380,7 +380,18 @@ class TransferEngine {
     player.wage = wage;
     player.morale = 95;
 
-    state.bench.push(player);
+    if (player.isSecretLegend && player.secretCode) {
+      state.usedSecretCodes = state.usedSecretCodes || [];
+      const codeUpper = String(player.secretCode).toUpperCase();
+      if (!state.usedSecretCodes.includes(codeUpper)) {
+        state.usedSecretCodes.push(codeUpper);
+      }
+    }
+
+    if (!state.bench.some(p => p.id === player.id) && !state.starters.some(p => p.id === player.id)) {
+      state.bench.push(player);
+    }
+    state.repairSquadLineup?.();
 
     state.news.unshift({
       headline: `🔴 DONE DEAL: ${state.myClub.name} complete signing of ${player.name} for €${(fee / 1000000).toFixed(1)}M!`,
