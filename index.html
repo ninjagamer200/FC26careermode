@@ -1120,7 +1120,8 @@
   <script src="js/app.js"></script>
   <!-- End of Season Review & Celebration Modal -->
   <div class="modal-backdrop" id="endOfSeasonModal">
-    <div class="modal-card" style="max-width: 650px; text-align: center; background: linear-gradient(135deg, #0d1527, #060a12); border: 1px solid rgba(0, 240, 255, 0.4); box-shadow: 0 0 40px rgba(0, 240, 255, 0.2);">
+    <div class="modal-card" style="position: relative; max-width: 650px; text-align: center; background: linear-gradient(135deg, #0d1527, #060a12); border: 1px solid rgba(0, 240, 255, 0.4); box-shadow: 0 0 40px rgba(0, 240, 255, 0.2);">
+      <button class="modal-close-btn" id="endOfSeasonModalClose" title="Close & Explore Season Stats">&times;</button>
       <div style="font-size: 3rem; margin-bottom: 0.5rem;" id="eosTrophyIcon">🏆</div>
       <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; color: var(--accent-cyan); font-weight: 800;" id="eosSeasonLabel">SEASON 2026/27 COMPLETED</div>
       <h2 style="font-size: 2rem; font-weight: 900; color: #fff; margin: 0.3rem 0 1rem 0;" id="eosHeaderTitle">SEASON REVIEW & CEREMONY</h2>
@@ -1146,9 +1147,14 @@
         <!-- Rendered dynamically -->
       </div>
 
-      <button class="btn-primary" id="btnStartNextSeasonConfirm" style="width: 100%; padding: 0.95rem; font-size: 1.1rem; font-weight: 900; background: linear-gradient(135deg, var(--accent-lime), #00bb66); color: #001a0d; border: none; border-radius: 10px; cursor: pointer; box-shadow: 0 0 20px rgba(0, 255, 137, 0.3);">
-        <i class="fa-solid fa-play"></i> Advance to Next Season <span id="eosNextSeasonYear">2027/28</span>
-      </button>
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <button class="btn-secondary" id="btnExploreSeasonStats" style="flex: 1; min-width: 180px; padding: 0.9rem; font-size: 0.95rem; font-weight: 800; border: 1px solid rgba(0, 240, 255, 0.45); color: var(--accent-cyan); border-radius: 10px; cursor: pointer;">
+          <i class="fa-solid fa-magnifying-glass-chart"></i> Explore Ballon d'Or &amp; Tables
+        </button>
+        <button class="btn-primary" id="btnStartNextSeasonConfirm" style="flex: 1.4; min-width: 220px; padding: 0.95rem; font-size: 1.05rem; font-weight: 900; background: linear-gradient(135deg, var(--accent-lime), #00bb66); color: #001a0d; border: none; border-radius: 10px; cursor: pointer; box-shadow: 0 0 20px rgba(0, 255, 137, 0.3);">
+          <i class="fa-solid fa-play"></i> Advance to <span id="eosNextSeasonYear">2027/28</span>
+        </button>
+      </div>
     </div>
   </div>
 
