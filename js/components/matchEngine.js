@@ -73,6 +73,8 @@ class LiveMatchEngine {
     this.homePossTicks  = 0;
     this.awayPossTicks  = 0;
     this.possessionSide = 'home';
+    this.passTarget = null;
+    this.ballTrail = [];
     this.commentary      = [];
     this.goalEvents      = [];
     this.cardEvents      = [];
@@ -121,25 +123,33 @@ class LiveMatchEngine {
 
       let fullName = name;
       let playerId = null;
-      if (side === 'home' && clubId === state.myClubId && state.starters?.length) {
-        const match = state.starters.find(p => p.pos === role || p.pos === posName);
-        if (match) { name = match.name.split(' ').pop(); fullName = match.name; playerId = match.id; }
-      } else if (side === 'away' && clubId === state.myClubId && state.starters?.length) {
-        const match = state.starters.find(p => p.pos === role || p.pos === posName);
-        if (match) { name = match.name.split(' ').pop(); fullName = match.name; playerId = match.id; }
-      } else {
-        const pool = (state.players || INITIAL_PLAYERS).filter(p => p.clubId === clubId && (p.pos === role || p.pos === posName));
-        if (pool.length) { name = pool[0].name.split(' ').pop(); fullName = pool[0].name; playerId = pool[0].id; }
+      let playerObj = null;
+      if (clubId === state.myClubId && state.starters?.length) {
+        playerObj = state.starters.find(p => p.pos === role || p.pos === posName) || null;
       }
+      if (!playerObj) {
+        const pool = (state.players || INITIAL_PLAYERS).filter(p => p.clubId === clubId && (p.pos === role || p.pos === posName));
+        if (pool.length) playerObj = pool[0];
+      }
+      if (playerObj) {
+        name = playerObj.name.split(' ').pop();
+        fullName = playerObj.name;
+        playerId = playerObj.id;
+      }
+      const isIcon = Boolean(playerObj?.isSecretLegend || ['legend_cr7', 'legend_messi', 'legend_neymar'].includes(playerId));
+      const ovr = Number(playerObj?.ovr) || 78;
+      const baseSpeed = role === 'ST' || role === 'LW' || role === 'RW' ? 2.65 : role === 'GK' ? 1.9 : 2.2;
       return {
         id: `${side}_${num}_${role}`,
         playerId,
+        isIcon,
+        ovr,
         role, side, num, name, fullName,
         x: bx, y: by,
         bx, by,
         vx: 0, vy: 0,
         facing: side === 'home' ? 0 : Math.PI,
-        maxSpeed: role === 'ST' || role === 'LW' || role === 'RW' ? 2.6 : role === 'GK' ? 1.8 : 2.1,
+        maxSpeed: isIcon ? Math.max(baseSpeed, 3.05) : baseSpeed,
         actionTimer: Math.floor(Math.random() * 15),
         state: 'IDLE',
         yellows: 0,
@@ -179,6 +189,8 @@ class LiveMatchEngine {
 
     // Ball Simulation State
     const initialOwner = Math.random() > 0.5 ? this.homePlayers[6] : this.awayPlayers[6];
+    this.passTarget = null;
+    this.ballTrail = [];
     this.ball = {
       x: initialOwner.x + 8, y: initialOwner.y, z: 0,
       vx: 0, vy: 0, vz: 0,
@@ -646,6 +658,15 @@ class LiveMatchEngine {
     const allPlayers = [...this.homePlayers, ...this.awayPlayers].filter(p => !p.sentOff);
     const b = this.ball;
 
+    // Record short trail for visual passing/shooting clarity
+    if (!b.owner) {
+      this.ballTrail.push({ x: b.x, y: b.y - b.z });
+      if (this.ballTrail.length > 10) this.ballTrail.shift();
+    } else {
+      this.ballTrail.length = 0;
+      this.passTarget = null;
+    }
+
     // 1. Ball Carrier AI
     if (b.owner) {
       const owner = b.owner;
@@ -660,7 +681,7 @@ class LiveMatchEngine {
 
       if (!this.isGoalCooldown) {
         owner.actionTimer = (owner.actionTimer || 0) + 1;
-        if (owner.actionTimer > 22) { // Action decision every ~0.35s
+        if (owner.actionTimer > 16) { // Tactical decision every ~0.27s
           owner.actionTimer = 0;
           this._evaluateOwnerAction(owner);
         }
@@ -676,18 +697,19 @@ class LiveMatchEngine {
       } else {
         b.z = 0;
         b.vz = 0;
-        b.vx *= 0.93;
-        b.vy *= 0.93;
+        b.vx *= 0.94;
+        b.vy *= 0.94;
       }
 
       // Trajectory Interception / Control
-      if (!this.isGoalCooldown && (b.state === 'ROLLING' || (b.state === 'IN_AIR' && b.z < 15))) {
+      if (!this.isGoalCooldown && (b.state === 'ROLLING' || (b.state === 'IN_AIR' && b.z < 16))) {
         for (const p of allPlayers) {
-          if (p.role === 'GK' && Math.abs(b.vx) > 3.5) continue;
+          if (p.role === 'GK' && Math.hypot(b.vx, b.vy) > 5.0) continue;
           const dist = Math.hypot(p.x - b.x, p.y - b.y);
           if (dist < 14) {
             b.owner = p;
             b.state = 'CARRIED';
+            this.passTarget = null;
             p.facing = p.side === 'home' ? 0 : Math.PI;
             break;
           }
@@ -707,31 +729,59 @@ class LiveMatchEngine {
 
   _evaluateOwnerAction(owner) {
     const isHome = owner.side === 'home';
-    const teammates = (isHome ? this.homePlayers : this.awayPlayers).filter(p => p !== owner && p.role !== 'GK');
-    const goalX     = isHome ? W - PITCH_M : PITCH_M;
-    const goalDist  = Math.hypot(goalX - owner.x, H / 2 - owner.y);
+    const teammates = (isHome ? this.homePlayers : this.awayPlayers).filter(p => p !== owner && !p.sentOff && p.role !== 'GK');
+    const opponents = (isHome ? this.awayPlayers : this.homePlayers).filter(p => !p.sentOff && p.role !== 'GK');
+    const goalX = isHome ? W - PITCH_M : PITCH_M;
+    const goalDist = Math.hypot(goalX - owner.x, H / 2 - owner.y);
 
-    // A. SHOOT: Increased range (~280px) and realistic goal scoring rate
-    if (goalDist < 280 && Math.random() < (goalDist < 160 ? 0.65 : 0.35)) {
-      this._executeShot(owner, isHome, goalX);
-      return;
+    // Check pressure from nearest opponent
+    let nearestOppDist = 999;
+    for (const opp of opponents) {
+      const d = Math.hypot(opp.x - owner.x, opp.y - owner.y);
+      if (d < nearestOppDist) nearestOppDist = d;
     }
 
-    // B. PASS: Find best open teammate
-    const openTeammates = teammates.filter(p => {
-      const dist = Math.hypot(p.x - owner.x, p.y - owner.y);
-      return dist > 40 && dist < 320;
-    });
+    // A. SHOOT: Smart range & angle check (Icons & strikers shoot more decisively)
+    const shootRange = owner.isIcon ? 295 : 265;
+    const angleToGoalCenter = Math.abs(owner.y - H / 2);
+    if (goalDist < shootRange && angleToGoalCenter < 165) {
+      const shootChance = goalDist < 145 ? (owner.isIcon ? 0.78 : 0.65) : (owner.isIcon ? 0.45 : 0.30);
+      if (Math.random() < shootChance) {
+        this._executeShot(owner, isHome, goalX);
+        return;
+      }
+    }
 
-    if (openTeammates.length && Math.random() < 0.78) {
-      // Prioritize teammates upfield
-      openTeammates.sort((a, b) => isHome ? b.x - a.x : a.x - b.x);
-      const target = openTeammates[0];
+    // B. PASS: Score passing options by openness, forward progress, and Icon priority
+    const passCandidates = teammates
+      .map(tm => {
+        const dist = Math.hypot(tm.x - owner.x, tm.y - owner.y);
+        if (dist < 42 || dist > 310) return null;
+        // Check if passing lane is blocked by an opponent
+        let laneClear = 1;
+        for (const opp of opponents) {
+          const dToLine = Math.abs((tm.y - owner.y) * opp.x - (tm.x - owner.x) * opp.y + tm.x * owner.y - tm.y * owner.x) / (dist || 1);
+          const between = (opp.x - owner.x) * (tm.x - owner.x) + (opp.y - owner.y) * (tm.y - owner.y) > 0 &&
+                          (opp.x - tm.x) * (owner.x - tm.x) + (opp.y - tm.y) * (owner.y - tm.y) > 0;
+          if (between && dToLine < 22) { laneClear = 0.25; break; }
+        }
+        const progress = isHome ? (tm.x - owner.x) : (owner.x - tm.x);
+        const iconBonus = tm.isIcon ? 55 : 0;
+        const score = (progress * 0.7 + iconBonus - Math.abs(dist - 140) * 0.2) * laneClear;
+        return { tm, score };
+      })
+      .filter(Boolean)
+      .sort((a, b) => b.score - a.score);
+
+    const passProb = nearestOppDist < 55 ? 0.88 : (owner.role === 'GK' || owner.role === 'CB' || owner.role === 'CDM' ? 0.82 : 0.62);
+    if (passCandidates.length && Math.random() < passProb) {
+      const topPool = passCandidates.slice(0, 2);
+      const target = topPool[Math.floor(Math.random() * topPool.length)].tm;
       this._executePass(owner, target);
       return;
     }
 
-    // C. DRIBBLE: Advance forward into space
+    // C. DRIBBLE: Advance into space
     owner.state = 'DRIBBLE';
   }
 
@@ -739,12 +789,16 @@ class LiveMatchEngine {
     const b = this.ball;
     b.owner = null;
     b.state = 'ROLLING';
+    this.passTarget = receiver;
 
-    const dx = receiver.x - passer.x;
-    const dy = receiver.y - passer.y;
-    const dist = Math.hypot(dx, dy);
+    // Lead the receiver slightly in their movement direction
+    const leadX = receiver.x + receiver.vx * 8;
+    const leadY = receiver.y + receiver.vy * 8;
+    const dx = leadX - passer.x;
+    const dy = leadY - passer.y;
+    const dist = Math.hypot(dx, dy) || 1;
 
-    const passSpeed = Math.min(7.0, Math.max(4.5, dist * 0.035));
+    const passSpeed = Math.min(7.6, Math.max(4.8, dist * 0.036));
     b.vx = (dx / dist) * passSpeed;
     b.vy = (dy / dist) * passSpeed;
 
@@ -755,39 +809,50 @@ class LiveMatchEngine {
     const b = this.ball;
     b.owner = null;
     b.state = 'IN_AIR';
+    this.passTarget = null;
 
-    const stat    = this.stats[isHome ? 'home' : 'away'];
+    const stat = this.stats[isHome ? 'home' : 'away'];
     const oppStat = this.stats[isHome ? 'away' : 'home'];
     stat.shots++;
 
-    const targetY = GOAL_TOP + 10 + Math.random() * (GOAL_BOT - GOAL_TOP - 20);
+    const accuracy = shooter.isIcon ? 0.80 : 0.65;
+    const onTarget = Math.random() < accuracy;
+    const targetY = onTarget
+      ? (GOAL_TOP + 8 + Math.random() * (GOAL_BOT - GOAL_TOP - 16))
+      : (Math.random() < 0.5 ? GOAL_TOP - 18 - Math.random() * 20 : GOAL_BOT + 18 + Math.random() * 20);
+
     const dx = goalX - shooter.x;
     const dy = targetY - shooter.y;
-    const dist = Math.hypot(dx, dy);
+    const dist = Math.hypot(dx, dy) || 1;
 
-    const shotSpeed = 8.0 + Math.random() * 2.5;
+    const shotSpeed = (shooter.isIcon ? 9.4 : 8.2) + Math.random() * 2.2;
     b.vx = (dx / dist) * shotSpeed;
     b.vy = (dy / dist) * shotSpeed;
-    b.vz = 1.8 + Math.random() * 1.5;
+    b.vz = 1.6 + Math.random() * 1.4;
 
     shooter.facing = Math.atan2(dy, dx);
 
     const xG = parseFloat((Math.max(0.10, 1 - dist / 320)).toFixed(2));
     stat.xG = parseFloat((stat.xG + xG).toFixed(2));
-
-    const onTarget = Math.random() < 0.65;
     if (onTarget) stat.sot++;
 
     const gk = isHome ? this.awayPlayers[0] : this.homePlayers[0];
+    const saveChance = shooter.isIcon ? 0.30 : 0.44;
 
-    // Balanced keeper save logic (not overpowered)
-    if (onTarget && Math.random() < 0.45 && dist > 140) {
-      // Keeper Save
+    if (onTarget && Math.random() < saveChance && dist > 125) {
+      // Keeper physically dives and parries the ball away!
       oppStat.saves++;
-      gk.y += (targetY - gk.y) * 0.50;
-      this._addComm(`🧤 SAVE by ${gk.name}!`, 'save');
+      gk.y = Math.max(GOAL_TOP + 6, Math.min(GOAL_BOT - 6, gk.y + (targetY - gk.y) * 0.72));
+      const parryDir = isHome ? -1 : 1;
+      b.vx = parryDir * (3.2 + Math.random() * 2.0);
+      b.vy = (Math.random() - 0.5) * 5.2;
+      b.vz = 1.1;
+      b.state = 'ROLLING';
+      this._addComm(`🧤 SAVE by ${gk.name}! Parries ${shooter.name}'s strike!`, 'save');
     } else if (!onTarget) {
-      this._addComm(`Shot from ${shooter.name} goes wide!`, 'miss');
+      this._addComm(`Shot from ${shooter.name} whistles wide!`, 'miss');
+    } else {
+      this._addComm(`⚡ ${shooter.name} unleashes a shot on target!`, 'normal');
     }
   }
 
@@ -866,68 +931,135 @@ class LiveMatchEngine {
 
     const defendingTeam = isHomePoss ? this.awayPlayers : this.homePlayers;
     const attackingTeam = isHomePoss ? this.homePlayers : this.awayPlayers;
-    
-    // Nearest defender is the primary presser
-    let presser = null, minDist = 9999;
-    for (const p of defendingTeam) {
-      if (p.role === 'GK') continue;
-      const d = Math.hypot(p.x - b.x, p.y - b.y);
-      if (d < minDist) { minDist = d; presser = p; }
-    }
+
+    // Nearest 2 defenders: primary presser + cover defender
+    const defSorted = defendingTeam
+      .filter(p => p.role !== 'GK' && !p.sentOff)
+      .map(p => ({ p, d: Math.hypot(p.x - b.x, p.y - b.y) }))
+      .sort((a, b2) => a.d - b2.d);
+    const presser = defSorted[0]?.p || null;
+    const coverDef = defSorted[1]?.p || null;
+    const minDist = defSorted[0]?.d ?? 9999;
+
+    const atkRunners = attackingTeam.filter(p => ['ST', 'LW', 'RW', 'CM', 'CAM'].includes(p.role) && !p.sentOff);
 
     allPlayers.forEach(p => {
       const isCarrier = p === b.owner;
-      const isGK      = p.role === 'GK';
+      const isGK = p.role === 'GK';
       const isOnAttackingTeam = (p.side === 'home') === isHomePoss;
 
       let targetX = p.bx;
       let targetY = p.by;
-      
+
       const goalDir = p.side === 'home' ? 1 : -1;
       const ownGoalX = p.side === 'home' ? PITCH_M : W - PITCH_M;
+      const oppGoalX = p.side === 'home' ? W - PITCH_M : PITCH_M;
 
       if (isGK) {
-        // Goalkeeper hugs goal line & tracks ball Y angle
-        targetX = p.bx;
-        targetY = p.by + (b.y - p.by) * 0.45;
+        // Goalkeeper tracks angle between ball and own goal center
+        const distFromGoal = Math.hypot(b.x - ownGoalX, b.y - H / 2);
+        const stepOut = distFromGoal < 240 ? 18 : 8;
+        targetX = ownGoalX + goalDir * (22 + stepOut);
+        targetY = H / 2 + (b.y - H / 2) * 0.28;
         targetY = Math.max(GOAL_TOP + 8, Math.min(GOAL_BOT - 8, targetY));
 
       } else if (isCarrier) {
-        // Carrier dribbles towards opponent goal smoothly
-        targetX = p.x + goalDir * 50;
-        targetY = p.y * 0.8 + p.by * 0.2;
+        // Carrier dribbles toward goal while weaving past nearby defenders
+        const oppList = (p.side === 'home' ? this.awayPlayers : this.homePlayers).filter(o => !o.sentOff);
+        let evadeY = 0;
+        for (const opp of oppList) {
+          const dx = opp.x - p.x;
+          const dy = opp.y - p.y;
+          const d = Math.hypot(dx, dy);
+          if (d < 65 && dx * goalDir > -10) {
+            evadeY += (p.y >= opp.y ? 1 : -1) * (65 - d) * 0.9;
+          }
+        }
+        // Wingers cut inside in final third
+        const inFinalThird = p.side === 'home' ? p.x > W * 0.65 : p.x < W * 0.35;
+        const cutInsideY = (inFinalThird && (p.role === 'LW' || p.role === 'RW')) ? (H / 2 - p.y) * 0.35 : 0;
+        targetX = p.x + goalDir * 68;
+        targetY = p.y + evadeY + cutInsideY;
+
+      } else if (p === this.passTarget && isOnAttackingTeam) {
+        // Active pass receiver runs onto the ball!
+        targetX = b.x + b.vx * 6;
+        targetY = b.y + b.vy * 6;
 
       } else if (p === presser) {
-        // Presser closes down ball carrier directly
-        targetX = b.x;
-        targetY = b.y;
-        
+        // Primary presser closes down ball carrier slightly goal-side
+        targetX = b.x - goalDir * 4;
+        targetY = b.y + (H / 2 - b.y) * 0.08;
+
         // Tackle check when close
         if (b.owner && minDist < 15) {
-          if (Math.random() < 0.15) {
+          const tackleChance = p.isIcon ? 0.22 : 0.16;
+          if (Math.random() < tackleChance) {
             b.owner = p;
             b.state = 'CARRIED';
             this.possessionSide = p.side;
-            this._addComm(`Tackle! ${p.name} dispossesses the ball!`, 'normal');
+            this._addComm(`Tackle! ${p.name} wins possession cleanly!`, 'normal');
           }
         }
 
+      } else if (p === coverDef && !isOnAttackingTeam) {
+        // 2nd defender covers central passing lane behind the presser
+        targetX = (b.x + ownGoalX) * 0.42 + b.x * 0.58 - goalDir * 35;
+        targetY = b.y * 0.65 + (H / 2) * 0.35;
+
       } else if (!isOnAttackingTeam) {
-        // Dynamic Defensive Line (Entire team shifts relative to ball position)
-        // Defending team drops back as ball gets closer to their goal, and pushes up when ball is far
-        const ballDistFromOwnGoal = Math.abs(b.x - ownGoalX);
-        const shiftFactor = (ballDistFromOwnGoal / W) * 0.70;
-        
-        // Target position moves dynamically with the ball across the pitch
-        const dynamicX = ownGoalX + (b.x - ownGoalX) * 0.65;
-        targetX = p.bx * 0.35 + dynamicX * 0.65;
-        targetY = p.by + (b.y - H / 2) * 0.45;
-        
+        // Compact defensive shape + man-marking nearby attackers
+        const ballRatio = Math.abs(b.x - ownGoalX) / W; // 0 near own goal, 1 near opp goal
+        const lineShiftX = (ballRatio - 0.35) * 180 * goalDir;
+        targetX = Math.max(PITCH_M + 45, Math.min(W - PITCH_M - 45, p.bx + lineShiftX));
+        targetY = p.by + (b.y - H / 2) * 0.38;
+
+        // Defenders mark nearby attacking runners
+        if (['CB', 'LB', 'RB'].includes(p.role)) {
+          let closestAtk = null, bestD = 120;
+          for (const atk of atkRunners) {
+            const d = Math.hypot(atk.x - p.bx, atk.y - p.by);
+            if (d < bestD) { bestD = d; closestAtk = atk; }
+          }
+          if (closestAtk) {
+            targetX = closestAtk.x - goalDir * 18;
+            targetY = closestAtk.y * 0.7 + (H / 2) * 0.3;
+          }
+        }
+
       } else if (isOnAttackingTeam) {
-        // Attacking team pushes up and supports the ball carrier
-        const dynamicX = b.x + (goalDir * 40);
-        targetX = p.bx * 0.4 + dynamicX * 0.6;
-        targetY = p.by + (b.y - p.by) * 0.30;
+        // Intelligent attacking runs & passing triangles
+        const ballProgress = Math.abs(b.x - ownGoalX) / W;
+        const tWave = Math.sin((this.minute || 1) * 0.45 + p.num);
+
+        if (p.role === 'ST') {
+          // Striker probes the backline & makes diagonal runs into the box
+          targetX = Math.min(W - PITCH_M - 55, Math.max(PITCH_M + 55, b.x + goalDir * 115));
+          targetY = H / 2 + tWave * 70;
+        } else if (p.role === 'LW' || p.role === 'RW') {
+          // Wingers stretch wide, then dart into the half-space in final third
+          targetX = Math.min(W - PITCH_M - 50, Math.max(PITCH_M + 50, b.x + goalDir * 95));
+          const wideY = p.by < H / 2 ? H * 0.16 : H * 0.84;
+          targetY = ballProgress > 0.62 ? (wideY * 0.55 + (H / 2) * 0.45) : wideY;
+        } else if (p.role === 'CM' || p.role === 'CAM') {
+          // Midfielders create passing triangles around the ball
+          const offsetSide = (p.num % 2 === 0 ? -1 : 1) * 82;
+          targetX = b.x + goalDir * (p.num === 10 ? 55 : -35);
+          targetY = Math.max(PITCH_M + 35, Math.min(H - PITCH_M - 35, b.y + offsetSide));
+        } else if (p.role === 'CDM') {
+          // Pivot sits just behind the ball as a safe recycle option
+          targetX = b.x - goalDir * 85;
+          targetY = H / 2 + (b.y - H / 2) * 0.45;
+        } else if (p.role === 'LB' || p.role === 'RB') {
+          // Fullback on ball side overlaps, opposite fullback tucks in
+          const sameSide = (p.by < H / 2 && b.y < H / 2) || (p.by > H / 2 && b.y > H / 2);
+          targetX = p.bx + goalDir * (sameSide ? 115 : 45);
+          targetY = sameSide ? p.by : (p.by * 0.7 + (H / 2) * 0.3);
+        } else {
+          // CBs push up to halfway line to keep team compact
+          targetX = p.bx + goalDir * Math.min(130, ballProgress * 160);
+          targetY = p.by + (b.y - H / 2) * 0.22;
+        }
       }
 
       // Smooth Physics Movement
@@ -936,12 +1068,12 @@ class LiveMatchEngine {
       const dist = Math.hypot(dx, dy);
 
       if (dist > 1.5) {
-        const targetSpeed = Math.min(p.maxSpeed, dist * 0.08);
+        const targetSpeed = Math.min(p.maxSpeed, dist * 0.085);
         const desiredVx = (dx / dist) * targetSpeed;
         const desiredVy = (dy / dist) * targetSpeed;
 
-        p.vx += (desiredVx - p.vx) * 0.15;
-        p.vy += (desiredVy - p.vy) * 0.15;
+        p.vx += (desiredVx - p.vx) * 0.17;
+        p.vy += (desiredVy - p.vy) * 0.17;
         p.x += p.vx;
         p.y += p.vy;
 
@@ -950,7 +1082,7 @@ class LiveMatchEngine {
         let diff = targetAngle - p.facing;
         while (diff < -Math.PI) diff += Math.PI * 2;
         while (diff > Math.PI) diff -= Math.PI * 2;
-        p.facing += diff * 0.20;
+        p.facing += diff * 0.22;
       } else {
         p.vx *= 0.85;
         p.vy *= 0.85;
@@ -1056,6 +1188,16 @@ class LiveMatchEngine {
 
       const isCarrier = this.ball && this.ball.owner === p;
 
+      if (p.isIcon && !isCarrier) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(px, py, 14.5, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(255, 207, 37, 0.7)';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        ctx.restore();
+      }
+
       if (isCarrier) {
         ctx.save();
         ctx.beginPath();
@@ -1114,6 +1256,36 @@ class LiveMatchEngine {
 
   _drawBall(ctx) {
     const b = this.ball;
+
+    // Subtle pass-target indicator when a pass is in flight
+    if (!b.owner && this.passTarget && !this.passTarget.sentOff) {
+      ctx.save();
+      ctx.setLineDash([4, 5]);
+      ctx.beginPath();
+      ctx.moveTo(b.x, b.y - b.z);
+      ctx.lineTo(this.passTarget.x, this.passTarget.y);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Ball motion trail for passes & shots
+    if (this.ballTrail && this.ballTrail.length > 1) {
+      ctx.save();
+      for (let i = 1; i < this.ballTrail.length; i++) {
+        const pt0 = this.ballTrail[i - 1];
+        const pt1 = this.ballTrail[i];
+        const alpha = (i / this.ballTrail.length) * 0.45;
+        ctx.beginPath();
+        ctx.moveTo(pt0.x, pt0.y);
+        ctx.lineTo(pt1.x, pt1.y);
+        ctx.strokeStyle = b.state === 'IN_AIR' ? `rgba(255, 215, 64, ${alpha})` : `rgba(255, 255, 255, ${alpha})`;
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
     const shadowY = b.y + 5 + b.z * 0.2;
 
     ctx.save();
@@ -1616,8 +1788,16 @@ function engineQuickSim(fixture, calculateTeamRatingsFn, stateRef) {
   const diff = homeRating - awayRating;
   const homeLuck = 0.88 + Math.random() * 0.24;
   const awayLuck = 0.88 + Math.random() * 0.24;
-  const hExp = Math.max(0.35, Math.min(2.8, (1.35 + diff * 0.043 + 0.14) * homeLuck));
-  const aExp = Math.max(0.35, Math.min(2.8, (1.25 - diff * 0.038) * awayLuck));
+  const countActiveIcons = (clubId) => {
+    const squad = (clubId === stateRef.myClubId && stateRef.starters?.length)
+      ? stateRef.starters
+      : (stateRef.players || []).filter(p => p.clubId === clubId && !p.injury);
+    return squad.filter(p => p && !p.injury && (p.isSecretLegend || ['legend_cr7', 'legend_messi', 'legend_neymar'].includes(p.id))).length;
+  };
+  const homeIconBoost = Math.min(0.60, countActiveIcons(fixture.homeClub.id) * 0.28);
+  const awayIconBoost = Math.min(0.60, countActiveIcons(fixture.awayClub.id) * 0.28);
+  const hExp = Math.max(0.35, Math.min(3.4, (1.35 + diff * 0.043 + 0.14 + homeIconBoost) * homeLuck));
+  const aExp = Math.max(0.35, Math.min(3.4, (1.25 - diff * 0.038 + awayIconBoost) * awayLuck));
 
   const poissonRand = (lambda) => {
     let L = Math.exp(-lambda), k = 0, p = 1;
@@ -1656,12 +1836,26 @@ function engineQuickSim(fixture, calculateTeamRatingsFn, stateRef) {
     const pickScorer = () => {
       const rand = Math.random();
       let targetPos = ['ST', 'CF', 'LW', 'RW'];
-      if (rand >= 0.60) targetPos = ['CAM', 'CM', 'CDM', 'LM', 'RM'];
-      if (rand >= 0.90) targetPos = ['CB', 'LB', 'RB', 'LWB', 'RWB'];
-      
+      if (rand >= 0.64) targetPos = ['CAM', 'CM', 'CDM', 'LM', 'RM'];
+      if (rand >= 0.92) targetPos = ['CB', 'LB', 'RB', 'LWB', 'RWB'];
+
       const posPool = pool.filter(p => targetPos.includes(p.pos));
-      if (posPool.length) return posPool[Math.floor(Math.random() * posPool.length)];
-      return pool[Math.floor(Math.random() * pool.length)];
+      const candidates = posPool.length ? posPool : pool;
+
+      const weighted = candidates.map(p => {
+        const ovr = Number(p.ovr) || 75;
+        const sho = Number(p.sho) || ovr;
+        const isIcon = Boolean(p.isSecretLegend || ['legend_cr7', 'legend_messi', 'legend_neymar'].includes(p.id));
+        const baseW = Math.pow(Math.max(1, ovr - 62) / 15, 2.2) * (0.7 + sho / 120);
+        return { p, w: baseW * (isIcon ? 3.8 : 1.0) };
+      });
+      const totalW = weighted.reduce((s, item) => s + item.w, 0) || 1;
+      let r = Math.random() * totalW;
+      for (const item of weighted) {
+        r -= item.w;
+        if (r <= 0) return item.p;
+      }
+      return candidates[0];
     };
 
     for (let i = 0; i < score; i++) {
