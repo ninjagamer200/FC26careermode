@@ -36,18 +36,19 @@ class CareerState {
     // Point #5: End-of-Season Awards History
     this.awardsHistory = [];
 
-    // Guard against accidental double-rollover
+    // Guard against accidental double-rollover & redeemed secret codes
     this._isAdvancingSeason = false;
+    this.usedSecretCodes = [];
 
     // Inbox / Notifications
     this.inbox = [
       { id: 'm1', title: 'Welcome to the New Season!', sender: 'Board of Directors', date: '01 Jul 2026', body: 'Build a season plan that fits your squad, club reputation, and board expectations.' },
-      { id: 'm2', title: 'European places are earned', sender: 'UEFA Board', date: '01 Jul 2026', body: 'Finish 1st or 2nd in your domestic league for the Champions League, or 3rd or 4th for the Europa League. Places apply from the following season.' }
+      { id: 'm2', title: 'European places are earned', sender: 'UEFA Board', date: '01 Jul 2026', body: 'Finish in the Top 4 (1st–4th) in your domestic league for the UEFA Champions League, or 5th–6th for the UEFA Europa League. Places apply from the following season.' }
     ];
     
     // News Ticker
     this.news = [
-      { headline: 'EUROPEAN PREVIEW: Top 2 teams locked for UCL, 3rd & 4th fighting for Europa League!', date: '01 Jul 2026', category: 'UEFA COMPETITIONS' },
+      { headline: 'EUROPEAN PREVIEW: Top 4 teams qualify for UCL, 5th & 6th for Europa League!', date: '01 Jul 2026', category: 'UEFA COMPETITIONS' },
       { headline: 'Transfer Window officially OPEN across European leagues.', date: '01 Jul 2026', category: 'TRANSFERS' }
     ];
 
@@ -158,6 +159,7 @@ class CareerState {
         sponsorOffers: this.sponsorOffers,
         sponsorBonusEarned: this.sponsorBonusEarned,
         awardsHistory: this.awardsHistory,
+        usedSecretCodes: this.usedSecretCodes || [],
         // Save Youth Academy state if youthEngine is active
         youth: typeof youthEngine !== 'undefined' ? {
           academy: youthEngine.academy || [],
@@ -192,10 +194,23 @@ class CareerState {
       this.myClub = this.clubs.find(c => c.id === this.myClubId) || this.clubs[0];
       this.deduplicateSquads();
 
+      // Restore redeemed secret codes & auto-detect any already-signed legends
+      const savedCodes = new Set(Array.isArray(data.usedSecretCodes) ? data.usedSecretCodes : []);
+      this.players.forEach(p => {
+        if ((p.isSecretLegend || ['legend_cr7', 'legend_messi', 'legend_neymar'].includes(p.id)) && p.clubId !== 'ICON_XI') {
+          if (p.secretCode) savedCodes.add(String(p.secretCode).toUpperCase());
+          if (p.id === 'legend_cr7') savedCodes.add('OBRIGADOCR7');
+          if (p.id === 'legend_messi') savedCodes.add('GRACIASLEO');
+          if (p.id === 'legend_neymar') savedCodes.add('JOGABONITONEY');
+        }
+      });
+      this.usedSecretCodes = [...savedCodes];
+
       // Relink starters and bench directly to this.players objects
       if (data.starterIds && data.benchIds) {
         this.starters = data.starterIds.map(id => this.players.find(p => p.id === id)).filter(Boolean);
         this.bench = data.benchIds.map(id => this.players.find(p => p.id === id)).filter(Boolean);
+        this.repairSquadLineup();
       } else {
         this.initSquad();
       }
@@ -204,7 +219,7 @@ class CareerState {
         if (offer.status !== 'PENDING') return true;
         const player = this.players.find(p => p.id === offer.playerId);
         const biddingClub = this.clubs.find(club => club.id === offer.biddingClubId);
-        if (!player || !biddingClub) return false;
+        if (!player || !biddingClub || player.clubId !== this.myClubId || player.isLoaned) return false;
         const effectiveVal = this.getRealisticPlayerValue(player);
         const minRating = this.getMinimumBidderRating(player, effectiveVal);
         if (Number(biddingClub.rating || biddingClub.ovr || 0) < minRating) return false;
@@ -362,6 +377,67 @@ class CareerState {
     this.bench = myPlayers.filter(p => !this.starters.includes(p));
   }
 
+  repairSquadLineup() {
+    this.deduplicateSquads();
+    const myPlayers = this.players.filter(p => p.clubId === this.myClubId && !p.isLoaned);
+    const validIds = new Set(myPlayers.map(p => p.id));
+
+    // Keep user's existing starter order, removing only sold/loaned/retired players
+    const seen = new Set();
+    const cleanStarters = [];
+    (this.starters || []).forEach(s => {
+      if (s && validIds.has(s.id) && !seen.has(s.id)) {
+        const ref = myPlayers.find(p => p.id === s.id);
+        if (ref) {
+          cleanStarters.push(ref);
+          seen.add(ref.id);
+        }
+      }
+    });
+
+    // Build bench from remaining club players (preserving order where possible)
+    const cleanBench = [];
+    (this.bench || []).forEach(b => {
+      if (b && validIds.has(b.id) && !seen.has(b.id)) {
+        const ref = myPlayers.find(p => p.id === b.id);
+        if (ref) {
+          cleanBench.push(ref);
+          seen.add(ref.id);
+        }
+      }
+    });
+    // Ensure any newly arrived or unindexed club players are added to bench (never disappear)
+    myPlayers.forEach(p => {
+      if (!seen.has(p.id)) {
+        cleanBench.push(p);
+        seen.add(p.id);
+      }
+    });
+
+    // Fill any empty starter slots (< 11) from bench, respecting GK vs outfield
+    while (cleanStarters.length < 11 && cleanBench.length > 0) {
+      const needGk = !cleanStarters.some(p => p.pos === 'GK');
+      let pickIdx = -1;
+      if (needGk) {
+        pickIdx = cleanBench.findIndex(p => p.pos === 'GK');
+      }
+      if (pickIdx === -1) {
+        pickIdx = cleanBench.findIndex(p => p.pos !== 'GK');
+      }
+      if (pickIdx === -1) pickIdx = 0;
+      const picked = cleanBench.splice(pickIdx, 1)[0];
+      if (needGk && picked.pos === 'GK' && cleanStarters.length > 0 && cleanStarters[0].pos !== 'GK') {
+        cleanStarters.unshift(picked);
+      } else {
+        cleanStarters.push(picked);
+      }
+    }
+
+    this.starters = cleanStarters.slice(0, 11);
+    const starterIdSet = new Set(this.starters.map(p => p.id));
+    this.bench = myPlayers.filter(p => !starterIdSet.has(p.id));
+  }
+
   compareStandings(a, b) {
     return (b.pts || 0) - (a.pts || 0) || (b.gd || 0) - (a.gd || 0) ||
       (b.gf || 0) - (a.gf || 0) || (b.won || 0) - (a.won || 0) ||
@@ -456,30 +532,25 @@ class CareerState {
           const leagueClubs = this.clubs.filter(c => c.league === leagueName);
           if (leagueName === userLeague) {
             const sorted = [...this.previousSeasonStandings].sort((a, b) => this.compareStandings(a, b));
-            if (sorted.length >= 2) uclClubIds.push(sorted[0].clubId, sorted[1].clubId);
-            if (sorted.length >= 4) uelClubIds.push(sorted[2].clubId, sorted[3].clubId);
+            // Authentic Top 4 = UCL, 5th–6th = UEL
+            sorted.slice(0, 4).forEach(r => uclClubIds.push(r.clubId));
+            sorted.slice(4, 6).forEach(r => uelClubIds.push(r.clubId));
           } else {
             const sortedForeign = [...leagueClubs].sort((a, b) => (b.rating || 80) - (a.rating || 80));
-            if (sortedForeign.length >= 2) uclClubIds.push(sortedForeign[0].id, sortedForeign[1].id);
-            if (sortedForeign.length >= 4) uelClubIds.push(sortedForeign[2].id, sortedForeign[3].id);
+            sortedForeign.slice(0, 4).forEach(c => uclClubIds.push(c.id));
+            sortedForeign.slice(4, 6).forEach(c => uelClubIds.push(c.id));
           }
         });
 
-        const remainingClubs = this.clubs.filter(c => c.league !== userLeague && !uclClubIds.includes(c.id) && !uelClubIds.includes(c.id))
-          .sort((a, b) => (b.rating || 80) - (a.rating || 80));
-        while (uclClubIds.length < 13 && remainingClubs.length > 0) {
-          uclClubIds.push(remainingClubs.shift().id);
-        }
-        uclClubIds = uclClubIds.slice(0, 13);
-
-        uelClubIds = uelClubIds.filter(id => !uclClubIds.includes(id)).slice(0, 10);
+        uclClubIds = [...new Set(uclClubIds)].slice(0, 20);
+        uelClubIds = [...new Set(uelClubIds)].filter(id => !uclClubIds.includes(id)).slice(0, 10);
         const uelRemaining = this.clubs.filter(c => c.league !== userLeague && !uclClubIds.includes(c.id) && !uelClubIds.includes(c.id))
           .sort((a, b) => (b.rating || 80) - (a.rating || 80));
         while (uelClubIds.length < 10 && uelRemaining.length > 0) {
           uelClubIds.push(uelRemaining.shift().id);
         }
 
-        // Strict guarantee: if user qualified for UCL (1st-2nd) or UEL (3rd-4th), lock them in
+        // Strict guarantee: if user qualified for UCL (1st-4th) or UEL (5th-6th), lock them in
         const expectedQual = this.getEuropeanQualification();
         if (expectedQual === 'UCL') {
           uelClubIds = uelClubIds.filter(id => id !== this.myClubId);
@@ -776,8 +847,8 @@ class CareerState {
   getEuropeanQualification() {
     const previousFinish = this.getPreviousSeasonFinish();
     if (!previousFinish) return null;
-    if (previousFinish <= 2) return 'UCL';
-    if (previousFinish <= 4) return 'UEL';
+    if (previousFinish <= 4) return 'UCL';
+    if (previousFinish <= 6) return 'UEL';
     return null;
   }
 
@@ -1411,7 +1482,7 @@ class CareerState {
     const baseVal = Number(player?.val) || 1000000;
     const ovr = Number(player?.ovr) || 70;
     const age = Number(player?.age) || 25;
-    const isIcon = Boolean(player?.isSecretLegend || player?.id === 'legend_messi' || player?.id === 'legend_ronaldo');
+    const isIcon = Boolean(player?.isSecretLegend || player?.id === 'legend_messi' || player?.id === 'legend_cr7' || player?.id === 'legend_neymar');
     let ovrFloor = 0;
     if (isIcon || ovr >= 95) ovrFloor = 150000000;
     else if (ovr >= 91) ovrFloor = 115000000;
@@ -1861,6 +1932,7 @@ class CareerState {
       this.starters = this.starters.filter(p => p.id !== player.id);
       this.bench = this.bench.filter(p => p.id !== player.id);
       player.clubId = offer.biddingClubId;
+      this.repairSquadLineup();
 
       this.news.unshift({
         headline: `🔴 SOLD: ${player.name} transferred to ${offer.biddingClubName} for €${(offer.bidAmount / 1000000).toFixed(1)}M!`,
@@ -1876,6 +1948,7 @@ class CareerState {
 
       this.starters = this.starters.filter(p => p.id !== player.id);
       this.bench = this.bench.filter(p => p.id !== player.id);
+      this.repairSquadLineup();
 
       this.news.unshift({
         headline: `🔄 LOAN AGREED: ${player.name} joins ${offer.biddingClubName} on loan for 1 season!`,
@@ -1930,7 +2003,7 @@ class CareerState {
     const myLeague = this.myClub?.league || '';
 
     const scoredCandidates = this.players
-      .filter(p => (!p.isSecretLegend || p.clubId === this.myClubId) && (Number(p.ovr) || 0) >= 83 && p.clubId && clubMap.has(p.clubId))
+      .filter(p => (!p.isSecretLegend || p.clubId !== 'ICON_XI') && (Number(p.ovr) || 0) >= 83 && p.clubId && clubMap.has(p.clubId))
       .map(player => {
         const club = clubMap.get(player.clubId);
         const ovr = Number(player.ovr) || 75;
@@ -2344,7 +2417,7 @@ class CareerState {
     this.initEuropeanCompetitions(); // 13-team UCL
     this.initDomesticCup();
     this.initFixtures();
-    this.initSquad();
+    this.repairSquadLineup();
 
     // Reset active competition view to League
     this.activeCompetition = 'LEAGUE';
