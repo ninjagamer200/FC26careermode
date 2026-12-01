@@ -123,31 +123,27 @@ function generateRoster() {
       { name: "Riccardo Calafiori", pos: 'CB', ovr: 81, age: 24, nat: '🇮🇹 Italy', val: 45000000, wage: 189000 },
       { name: "Jurri\u00ebn Timber", pos: 'RB', ovr: 80, age: 25, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 40000000, wage: 170000 },
       { name: "Ben White", pos: 'RB', ovr: 83, age: 28, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 55000000, wage: 227000 },
-      { name: "Oleksandr Zinchenko", pos: 'LB', ovr: 79, age: 29, nat: '🇺🇦 Ukraine', val: 25000000, wage: 116000 },
-      { name: "Takehiro Tomiyasu", pos: 'RB', ovr: 78, age: 27, nat: '🇯🇵 Japan', val: 20000000, wage: 97000 },
-      { name: "Kieran Tierney", pos: 'LB', ovr: 77, age: 21, nat: '🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland', val: 12000000, wage: 68000 },
-      { name: "Jakub Kiwior", pos: 'CB', ovr: 77, age: 24, nat: '🇵🇱 Poland', val: 20000000, wage: 96000 },
       { name: "Declan Rice", pos: 'CDM', ovr: 86, age: 27, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 110000000, wage: 424000 },
-      { name: "Thomas Partey", pos: 'CDM', ovr: 82, age: 30, nat: '🇬🇭 Ghana', val: 20000000, wage: 103000 },
-      { name: "Jorginho", pos: 'CM', ovr: 80, age: 19, nat: '🇮🇹 Italy', val: 15000000, wage: 82000 },
       { name: "Martin \u00d8degaard", pos: 'CAM', ovr: 89, age: 22, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 110000000, wage: 428000 },
       { name: "Mikel Merino", pos: 'CM', ovr: 83, age: 25, nat: '🇪🇸 Spain', val: 50000000, wage: 210000 },
       { name: "Ethan Nwaneri", pos: 'CAM', ovr: 74, age: 28, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 15000000, wage: 74000 },
       { name: "Myles Lewis-Skelly", pos: 'CDM', ovr: 70, age: 31, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 10000000, wage: 50000 },
       { name: "Bukayo Saka", pos: 'RW', ovr: 87, age: 20, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 140000000, wage: 530000 },
-      { name: "Gabriel Martinelli", pos: 'LW', ovr: 84, age: 23, nat: '🇧🇷 Brazil', val: 70000000, wage: 281000 },
-      { name: "Leandro Trossard", pos: 'LW', ovr: 82, age: 26, nat: '🇧🇪 Belgium', val: 35000000, wage: 156000 },
       { name: "Kai Havertz", pos: 'ST', ovr: 83, age: 29, nat: '🇩🇪 Germany', val: 55000000, wage: 227000 },
-      { name: "Gabriel Jesus", pos: 'ST', ovr: 82, age: 32, nat: '🇧🇷 Brazil', val: 45000000, wage: 190000 },
-      { name: "Raheem Sterling", pos: 'LW', ovr: 81, age: 21, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 25000000, wage: 119000 }
+      { name: "Raheem Sterling", pos: 'LW', ovr: 81, age: 21, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 25000000, wage: 119000 },
+      { name: "Viktor Gyökeres", pos: 'ST', ovr: 88, age: 28, nat: '🇸🇪 Sweden', val: 95000000, wage: 310000 },
+      { name: "Eberechi Eze", pos: 'CAM', ovr: 84, age: 28, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 65000000, wage: 235000 },
+      { name: "Noni Madueke", pos: 'RW', ovr: 82, age: 24, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 50000000, wage: 185000 },
+      { name: "Bruno Guimarães", pos: 'CM', ovr: 87, age: 29, nat: '🇧🇷 Brazil', val: 85000000, wage: 290000 },
+      { name: "Ezri Konsa", pos: 'CB', ovr: 83, age: 29, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 50000000, wage: 195000 },
+      { name: "Piero Hincapié", pos: 'CB', ovr: 83, age: 24, nat: '🇪🇨 Ecuador', val: 55000000, wage: 185000 },
+      { name: "Martín Zubimendi", pos: 'CDM', ovr: 85, age: 27, nat: '🇪🇸 Spain', val: 65000000, wage: 230000 }
     ]},
 
     // aston_villa
     { club: 'aston_villa', list: [
-      { name: "Emiliano Mart\u00ednez", pos: 'GK', ovr: 87, age: 19, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 28000000, wage: 138000 },
       { name: "Robin Olsen", pos: 'GK', ovr: 73, age: 22, nat: '🇸🇪 Sweden', val: 2000000, wage: 26000 },
       { name: "Joe Gauci", pos: 'GK', ovr: 68, age: 25, nat: '🇦🇺 Australia', val: 2000000, wage: 19000 },
-      { name: "Ezri Konsa", pos: 'CB', ovr: 81, age: 28, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 40000000, wage: 172000 },
       { name: "Pau Torres", pos: 'CB', ovr: 82, age: 31, nat: '🇪🇸 Spain', val: 45000000, wage: 190000 },
       { name: "Diego Carlos", pos: 'CB', ovr: 78, age: 20, nat: '🇧🇷 Brazil', val: 15000000, wage: 80000 },
       { name: "Tyrone Mings", pos: 'CB', ovr: 77, age: 23, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 12000000, wage: 68000 },
@@ -157,16 +153,17 @@ function generateRoster() {
       { name: "Kosta Nedeljkovic", pos: 'RB', ovr: 72, age: 21, nat: '🇷🇸 Serbia', val: 10000000, wage: 53000 },
       { name: "Amadou Onana", pos: 'CDM', ovr: 81, age: 24, nat: '🇧🇪 Belgium', val: 50000000, wage: 206000 },
       { name: "Boubacar Kamara", pos: 'CDM', ovr: 81, age: 27, nat: '🇫🇷 France', val: 38000000, wage: 164000 },
-      { name: "Youri Tielemans", pos: 'CM', ovr: 82, age: 30, nat: '🇧🇪 Belgium', val: 30000000, wage: 138000 },
       { name: "John McGinn", pos: 'CM', ovr: 82, age: 19, nat: '🏴󠁧󠁢󠁳󠁣󠁴󠁿 Scotland', val: 30000000, wage: 138000 },
       { name: "Ross Barkley", pos: 'CM', ovr: 78, age: 22, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 10000000, wage: 62000 },
       { name: "Jacob Ramsey", pos: 'LM', ovr: 78, age: 25, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 32000000, wage: 139000 },
-      { name: "Morgan Rogers", pos: 'CAM', ovr: 78, age: 28, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 35000000, wage: 150000 },
       { name: "Leon Bailey", pos: 'RM', ovr: 82, age: 31, nat: '🇯🇲 Jamaica', val: 42000000, wage: 180000 },
       { name: "Emiliano Buend\u00eda", pos: 'CAM', ovr: 77, age: 20, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 18000000, wage: 88000 },
       { name: "Jaden Philogene", pos: 'LW', ovr: 76, age: 23, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 20000000, wage: 94000 },
-      { name: "Ollie Watkins", pos: 'ST', ovr: 85, age: 26, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 65000000, wage: 265000 },
-      { name: "Jhon Dur\u00e1n", pos: 'ST', ovr: 78, age: 29, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 35000000, wage: 150000 }
+      { name: "Jhon Dur\u00e1n", pos: 'ST', ovr: 78, age: 29, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 35000000, wage: 150000 },
+      { name: "Nicolas Jackson", pos: 'ST', ovr: 82, age: 25, nat: '🇸🇳 Senegal', val: 55000000, wage: 195000 },
+      { name: "Leon Goretzka", pos: 'CM', ovr: 83, age: 31, nat: '🇩🇪 Germany', val: 30000000, wage: 195000 },
+      { name: "João Gomes", pos: 'CDM', ovr: 82, age: 25, nat: '🇧🇷 Brazil', val: 45000000, wage: 170000 },
+      { name: "Alejandro Garnacho", pos: 'LW', ovr: 82, age: 22, nat: '🇦🇷 Argentina', val: 55000000, wage: 175000 }
     ]},
 
     // bournemouth
@@ -176,9 +173,7 @@ function generateRoster() {
       { name: "Will Dennis", pos: 'GK', ovr: 67, age: 25, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 1000000, wage: 14000 },
       { name: "Illia Zabarnyi", pos: 'CB', ovr: 78, age: 28, nat: '🇺🇦 Ukraine', val: 32000000, wage: 139000 },
       { name: "Marcos Senesi", pos: 'CB', ovr: 78, age: 31, nat: '🇦🇷 Argentina', val: 22000000, wage: 104000 },
-      { name: "Dean Huijsen", pos: 'CB', ovr: 75, age: 20, nat: '🇪🇸 Spain', val: 20000000, wage: 92000 },
       { name: "James Hill", pos: 'CB', ovr: 71, age: 23, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 5000000, wage: 34000 },
-      { name: "Milos Kerkez", pos: 'LB', ovr: 77, age: 26, nat: '🇭🇺 Hungary', val: 25000000, wage: 113000 },
       { name: "Julian Araujo", pos: 'RB', ovr: 74, age: 29, nat: '🇲🇽 Mexico', val: 12000000, wage: 63000 },
       { name: "Adam Smith", pos: 'RB', ovr: 73, age: 32, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 2000000, wage: 26000 },
       { name: "Max Aarons", pos: 'RB', ovr: 74, age: 21, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 10000000, wage: 56000 },
@@ -216,7 +211,6 @@ function generateRoster() {
       { name: "Mikkel Damsgaard", pos: 'CAM', ovr: 76, age: 22, nat: '🇩🇰 Denmark', val: 15000000, wage: 76000 },
       { name: "Yunus Emre Konak", pos: 'CDM', ovr: 69, age: 25, nat: '🇹🇷 Turkey', val: 5000000, wage: 31000 },
       { name: "Paris Maghoma", pos: 'CM', ovr: 71, age: 28, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 5000000, wage: 34000 },
-      { name: "Bryan Mbeumo", pos: 'RW', ovr: 81, age: 31, nat: '🇨🇲 Cameroon', val: 45000000, wage: 189000 },
       { name: "Yoane Wissa", pos: 'ST', ovr: 79, age: 20, nat: '🇨🇩 DR Congo', val: 25000000, wage: 116000 },
       { name: "Kevin Schade", pos: 'LW', ovr: 75, age: 23, nat: '🇩🇪 Germany', val: 18000000, wage: 86000 },
       { name: "Keane Lewis-Potter", pos: 'LW', ovr: 74, age: 26, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 10000000, wage: 56000 },
@@ -236,7 +230,6 @@ function generateRoster() {
       { name: "Ferdi Kad\u0131o\u011flu", pos: 'LB', ovr: 78, age: 26, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 30000000, wage: 132000 },
       { name: "Tariq Lamptey", pos: 'RB', ovr: 75, age: 29, nat: '🇬🇭 Ghana', val: 15000000, wage: 75000 },
       { name: "Joel Veltman", pos: 'RB', ovr: 77, age: 32, nat: '🇳🇱 Netherlands', val: 6000000, wage: 46000 },
-      { name: "Carlos Baleba", pos: 'CDM', ovr: 76, age: 21, nat: '🇨🇲 Cameroon', val: 30000000, wage: 129000 },
       { name: "Mats Wieffer", pos: 'CDM', ovr: 78, age: 24, nat: '🇳🇱 Netherlands', val: 28000000, wage: 125000 },
       { name: "Matt O'Riley", pos: 'CM', ovr: 78, age: 27, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 25000000, wage: 114000 },
       { name: "Yasin Ayari", pos: 'CM', ovr: 73, age: 30, nat: '🇸🇪 Sweden', val: 12000000, wage: 62000 },
@@ -265,24 +258,20 @@ function generateRoster() {
       { name: "Tosin Adarabioyo", pos: 'CB', ovr: 78, age: 26, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 20000000, wage: 97000 },
       { name: "Reece James", pos: 'RB', ovr: 82, age: 29, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 40000000, wage: 173000 },
       { name: "Malo Gusto", pos: 'RB', ovr: 79, age: 32, nat: '🇫🇷 France', val: 38000000, wage: 162000 },
-      { name: "Marc Cucurella", pos: 'LB', ovr: 81, age: 21, nat: '🇪🇸 Spain', val: 35000000, wage: 154000 },
       { name: "Renato Veiga", pos: 'LB', ovr: 75, age: 24, nat: '🇵🇹 Portugal', val: 20000000, wage: 92000 },
-      { name: "Ben Chilwell", pos: 'LB', ovr: 78, age: 27, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 18000000, wage: 90000 },
       { name: "Mois\u00e9s Caicedo", pos: 'CDM', ovr: 83, age: 30, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 80000000, wage: 314000 },
-      { name: "Enzo Fern\u00e1ndez", pos: 'CM', ovr: 82, age: 19, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 75000000, wage: 296000 },
       { name: "Romeo Lavia", pos: 'CDM', ovr: 77, age: 22, nat: '🇧🇪 Belgium', val: 35000000, wage: 148000 },
       { name: "Kiernan Dewsbury-Hall", pos: 'CM', ovr: 78, age: 25, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 25000000, wage: 114000 },
       { name: "Cole Palmer", pos: 'RW', ovr: 86, age: 28, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 110000000, wage: 424000 },
-      { name: "Christopher Nkunku", pos: 'CAM', ovr: 83, age: 31, nat: '🇫🇷 France', val: 60000000, wage: 244000 },
-      { name: "Jo\u00e3o F\u00e9lix", pos: 'CAM', ovr: 81, age: 20, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 30000000, wage: 136000 },
       { name: "Pedro Neto", pos: 'LW', ovr: 81, age: 23, nat: '🇵🇹 Portugal', val: 55000000, wage: 224000 },
-      { name: "Noni Madueke", pos: 'RW', ovr: 78, age: 26, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 35000000, wage: 150000 },
-      { name: "Jadon Sancho", pos: 'LW', ovr: 81, age: 29, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 30000000, wage: 136000 },
-      { name: "Mykhailo Mudryk", pos: 'LM', ovr: 77, age: 32, nat: '🇺🇦 Ukraine', val: 30000000, wage: 130000 },
-      { name: "Nicolas Jackson", pos: 'ST', ovr: 80, age: 21, nat: '🇸🇳 Senegal', val: 50000000, wage: 205000 },
       { name: "Marc Guiu", pos: 'ST', ovr: 71, age: 24, nat: '🇪🇸 Spain', val: 10000000, wage: 52000 },
       { name: "Carney Chukwuemeka", pos: 'CM', ovr: 74, age: 27, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 15000000, wage: 74000 },
-      { name: "Cesare Casadei", pos: 'CM', ovr: 72, age: 30, nat: '🇮🇹 Italy', val: 10000000, wage: 53000 }
+      { name: "Cesare Casadei", pos: 'CM', ovr: 72, age: 30, nat: '🇮🇹 Italy', val: 10000000, wage: 53000 },
+      { name: "Emiliano Martínez", pos: 'GK', ovr: 87, age: 34, nat: '🇦🇷 Argentina', val: 35000000, wage: 220000 },
+      { name: "Morgan Rogers", pos: 'CAM', ovr: 84, age: 24, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 85000000, wage: 240000 },
+      { name: "Maxence Lacroix", pos: 'CB', ovr: 82, age: 26, nat: '🇫🇷 France', val: 50000000, wage: 185000 },
+      { name: "Geovany Quenda", pos: 'RW', ovr: 80, age: 19, nat: '🇵🇹 Portugal', val: 50000000, wage: 145000 },
+      { name: "Estêvão Willian", pos: 'RW', ovr: 81, age: 19, nat: '🇧🇷 Brazil', val: 65000000, wage: 155000 }
     ]},
 
     // crystal_palace
@@ -291,7 +280,6 @@ function generateRoster() {
       { name: "Matt Turner", pos: 'GK', ovr: 75, age: 22, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 6000000, wage: 44000 },
       { name: "Remi Matthews", pos: 'GK', ovr: 66, age: 25, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 1000000, wage: 12000 },
       { name: "Marc Gu\u00e9hi", pos: 'CB', ovr: 81, age: 28, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 50000000, wage: 206000 },
-      { name: "Maxence Lacroix", pos: 'CB', ovr: 78, age: 31, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 22000000, wage: 104000 },
       { name: "Trevoh Chalobah", pos: 'CB', ovr: 77, age: 20, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 18000000, wage: 88000 },
       { name: "Chris Richards", pos: 'CB', ovr: 75, age: 23, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 12000000, wage: 64000 },
       { name: "Chadi Riad", pos: 'CB', ovr: 74, age: 26, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 12000000, wage: 63000 },
@@ -303,7 +291,6 @@ function generateRoster() {
       { name: "Cheick Doucour\u00e9", pos: 'CDM', ovr: 78, age: 30, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 25000000, wage: 114000 },
       { name: "Jefferson Lerma", pos: 'CDM', ovr: 77, age: 19, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 14000000, wage: 74000 },
       { name: "Will Hughes", pos: 'CM', ovr: 76, age: 22, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 8000000, wage: 52000 },
-      { name: "Eberechi Eze", pos: 'CAM', ovr: 82, age: 25, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 60000000, wage: 243000 },
       { name: "Daichi Kamada", pos: 'CAM', ovr: 78, age: 28, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 18000000, wage: 90000 },
       { name: "Isma\u00efla Sarr", pos: 'RM', ovr: 77, age: 31, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 18000000, wage: 88000 },
       { name: "Matheus Fran\u00e7a", pos: 'CAM', ovr: 73, age: 20, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 12000000, wage: 62000 },
@@ -332,7 +319,6 @@ function generateRoster() {
       { name: "Dwight McNeil", pos: 'LM', ovr: 78, age: 25, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 22000000, wage: 104000 },
       { name: "Jack Harrison", pos: 'RM', ovr: 76, age: 28, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 15000000, wage: 76000 },
       { name: "Jesper Lindstr\u00f8m", pos: 'RM', ovr: 76, age: 31, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 18000000, wage: 87000 },
-      { name: "Iliman Ndiaye", pos: 'ST', ovr: 77, age: 20, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 20000000, wage: 96000 },
       { name: "Dominic Calvert-Lewin", pos: 'ST', ovr: 78, age: 23, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 20000000, wage: 97000 },
       { name: "Beto", pos: 'ST', ovr: 75, age: 26, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 14000000, wage: 72000 },
       { name: "Youssef Chermiti", pos: 'ST', ovr: 70, age: 29, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 8000000, wage: 43000 }
@@ -426,56 +412,55 @@ function generateRoster() {
     // liverpool
     { club: 'liverpool', list: [
       { name: "Alisson", pos: 'GK', ovr: 89, age: 19, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 35000000, wage: 166000 },
-      { name: "Caoimhin Kelleher", pos: 'GK', ovr: 77, age: 22, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 15000000, wage: 78000 },
       { name: "Vitezslav Jaros", pos: 'GK', ovr: 68, age: 25, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 2000000, wage: 19000 },
       { name: "Virgil van Dijk", pos: 'CB', ovr: 90, age: 28, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 45000000, wage: 202000 },
-      { name: "Ibrahima Konate", pos: 'CB', ovr: 83, age: 31, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 50000000, wage: 210000 },
       { name: "Jarell Quansah", pos: 'CB', ovr: 77, age: 20, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 25000000, wage: 113000 },
       { name: "Joe Gomez", pos: 'CB', ovr: 80, age: 23, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 28000000, wage: 128000 },
-      { name: "Trent Alexander-Arnold", pos: 'RB', ovr: 86, age: 26, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 70000000, wage: 284000 },
       { name: "Conor Bradley", pos: 'RB', ovr: 76, age: 29, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 20000000, wage: 94000 },
       { name: "Andrew Robertson", pos: 'LB', ovr: 85, age: 32, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 30000000, wage: 142000 },
       { name: "Kostas Tsimikas", pos: 'LB', ovr: 77, age: 21, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 15000000, wage: 78000 },
       { name: "Alexis Mac Allister", pos: 'CM', ovr: 86, age: 24, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 75000000, wage: 302000 },
       { name: "Dominik Szoboszlai", pos: 'CAM', ovr: 83, age: 27, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 75000000, wage: 297000 },
       { name: "Ryan Gravenberch", pos: 'CM', ovr: 81, age: 30, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 45000000, wage: 189000 },
-      { name: "Curtis Jones", pos: 'CM', ovr: 79, age: 19, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 35000000, wage: 151000 },
-      { name: "Harvey Elliott", pos: 'CAM', ovr: 78, age: 22, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 35000000, wage: 150000 },
       { name: "Wataru Endo", pos: 'CDM', ovr: 80, age: 25, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 13000000, wage: 76000 },
       { name: "Tyler Morton", pos: 'CM', ovr: 72, age: 28, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 8000000, wage: 46000 },
       { name: "Mohamed Salah", pos: 'RW', ovr: 91, age: 31, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 55000000, wage: 239000 },
       { name: "Federico Chiesa", pos: 'RW', ovr: 84, age: 20, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 35000000, wage: 158000 },
-      { name: "Luis D\u00edaz", pos: 'LW', ovr: 84, age: 23, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 75000000, wage: 298000 },
       { name: "Cody Gakpo", pos: 'LW', ovr: 83, age: 26, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 55000000, wage: 227000 },
       { name: "Diogo Jota", pos: 'ST', ovr: 85, age: 29, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 50000000, wage: 212000 },
-      { name: "Darwin N\u00fa\u00f1ez", pos: 'ST', ovr: 82, age: 32, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 65000000, wage: 260000 }
+      { name: "Florian Wirtz", pos: 'CAM', ovr: 90, age: 23, nat: '🇩🇪 Germany', val: 140000000, wage: 360000 },
+      { name: "Alexander Isak", pos: 'ST', ovr: 89, age: 27, nat: '🇸🇪 Sweden', val: 120000000, wage: 340000 },
+      { name: "Bradley Barcola", pos: 'LW', ovr: 86, age: 24, nat: '🇫🇷 France', val: 95000000, wage: 275000 },
+      { name: "Jeremie Frimpong", pos: 'RB', ovr: 85, age: 25, nat: '🇳🇱 Netherlands', val: 60000000, wage: 230000 },
+      { name: "Milos Kerkez", pos: 'LB', ovr: 82, age: 23, nat: '🇭🇺 Hungary', val: 48000000, wage: 170000 },
+      { name: "Hugo Ekitike", pos: 'ST', ovr: 83, age: 24, nat: '🇫🇷 France', val: 65000000, wage: 210000 },
+      { name: "Giorgi Mamardashvili", pos: 'GK', ovr: 85, age: 26, nat: '🇬🇪 Georgia', val: 45000000, wage: 180000 }
     ]},
 
     // man_city
     { club: 'man_city', list: [
-      { name: "Ederson", pos: 'GK', ovr: 88, age: 19, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 35000000, wage: 164000 },
       { name: "Stefan Ortega", pos: 'GK', ovr: 79, age: 22, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 9000000, wage: 60000 },
       { name: "Scott Carson", pos: 'GK', ovr: 64, age: 25, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 500000, wage: 8000 },
       { name: "Ruben Dias", pos: 'CB', ovr: 88, age: 28, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 80000000, wage: 322000 },
-      { name: "John Stones", pos: 'CB', ovr: 85, age: 31, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 38000000, wage: 170000 },
-      { name: "Manuel Akanji", pos: 'CB', ovr: 84, age: 20, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 45000000, wage: 194000 },
       { name: "Nathan Ak\u00e9", pos: 'CB', ovr: 84, age: 23, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 40000000, wage: 176000 },
       { name: "Josko Gvardiol", pos: 'LB', ovr: 83, age: 26, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 75000000, wage: 297000 },
-      { name: "Kyle Walker", pos: 'RB', ovr: 84, age: 29, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 15000000, wage: 88000 },
       { name: "Rico Lewis", pos: 'RB', ovr: 77, age: 32, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 38000000, wage: 158000 },
-      { name: "Rodri", pos: 'CDM', ovr: 91, age: 21, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 130000000, wage: 502000 },
       { name: "Mateo Kovacic", pos: 'CM', ovr: 83, age: 24, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 30000000, wage: 140000 },
       { name: "Ilkay G\u00fcndogan", pos: 'CM', ovr: 85, age: 27, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 15000000, wage: 90000 },
-      { name: "Kevin De Bruyne", pos: 'CM', ovr: 91, age: 30, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 50000000, wage: 222000 },
-      { name: "Bernardo Silva", pos: 'CM', ovr: 88, age: 19, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 70000000, wage: 287000 },
       { name: "Phil Foden", pos: 'RW', ovr: 89, age: 22, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 150000000, wage: 568000 },
       { name: "Matheus Nunes", pos: 'CM', ovr: 78, age: 25, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 35000000, wage: 150000 },
       { name: "James McAtee", pos: 'CAM', ovr: 73, age: 28, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 15000000, wage: 72000 },
       { name: "Jeremy Doku", pos: 'LW', ovr: 80, age: 31, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 65000000, wage: 258000 },
-      { name: "Savinho", pos: 'RW', ovr: 79, age: 20, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 50000000, wage: 204000 },
-      { name: "Jack Grealish", pos: 'LW', ovr: 84, age: 23, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 50000000, wage: 211000 },
       { name: "Oscar Bobb", pos: 'RW', ovr: 74, age: 26, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 20000000, wage: 91000 },
-      { name: "Erling Haaland", pos: 'ST', ovr: 91, age: 29, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 180000000, wage: 676000 }
+      { name: "Erling Haaland", pos: 'ST', ovr: 91, age: 29, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 180000000, wage: 676000 },
+      { name: "Gianluigi Donnarumma", pos: 'GK', ovr: 89, age: 27, nat: '🇮🇹 Italy', val: 70000000, wage: 320000 },
+      { name: "Enzo Fernández", pos: 'CM', ovr: 86, age: 25, nat: '🇦🇷 Argentina', val: 95000000, wage: 310000 },
+      { name: "Tijjani Reijnders", pos: 'CM', ovr: 85, age: 28, nat: '🇳🇱 Netherlands', val: 65000000, wage: 240000 },
+      { name: "Rayan Cherki", pos: 'CAM', ovr: 83, age: 23, nat: '🇫🇷 France', val: 55000000, wage: 195000 },
+      { name: "Elliot Anderson", pos: 'CM', ovr: 82, age: 24, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 60000000, wage: 185000 },
+      { name: "Omar Marmoush", pos: 'ST', ovr: 85, age: 27, nat: '🇪🇬 Egypt', val: 75000000, wage: 250000 },
+      { name: "Ayyoub Bouaddi", pos: 'CM', ovr: 79, age: 19, nat: '🇫🇷 France', val: 45000000, wage: 130000 },
+      { name: "Iliman Ndiaye", pos: 'LW', ovr: 81, age: 26, nat: '🇸🇳 Senegal', val: 42000000, wage: 155000 }
     ]},
 
     // man_united
@@ -487,25 +472,24 @@ function generateRoster() {
       { name: "Lisandro Mart\u00ednez", pos: 'CB', ovr: 84, age: 31, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 50000000, wage: 211000 },
       { name: "Leny Yoro", pos: 'CB', ovr: 78, age: 20, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 50000000, wage: 202000 },
       { name: "Harry Maguire", pos: 'CB', ovr: 79, age: 23, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 18000000, wage: 92000 },
-      { name: "Victor Lindel\u00f6f", pos: 'CB', ovr: 77, age: 26, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 15000000, wage: 78000 },
-      { name: "Jonny Evans", pos: 'CB', ovr: 75, age: 29, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 2000000, wage: 30000 },
       { name: "Noussair Mazraoui", pos: 'RB', ovr: 81, age: 32, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 30000000, wage: 136000 },
       { name: "Diogo Dalot", pos: 'RB', ovr: 82, age: 21, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 40000000, wage: 173000 },
       { name: "Luke Shaw", pos: 'LB', ovr: 82, age: 24, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 28000000, wage: 131000 },
-      { name: "Tyrell Malacia", pos: 'LB', ovr: 77, age: 27, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 15000000, wage: 78000 },
       { name: "Manuel Ugarte", pos: 'CDM', ovr: 81, age: 30, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 50000000, wage: 206000 },
-      { name: "Casemiro", pos: 'CDM', ovr: 84, age: 19, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 20000000, wage: 106000 },
       { name: "Kobbie Mainoo", pos: 'CM', ovr: 79, age: 22, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 55000000, wage: 221000 },
-      { name: "Christian Eriksen", pos: 'CM', ovr: 80, age: 25, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 10000000, wage: 65000 },
       { name: "Mason Mount", pos: 'CAM', ovr: 80, age: 28, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 35000000, wage: 152000 },
       { name: "Bruno Fernandes", pos: 'CAM', ovr: 87, age: 31, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 65000000, wage: 268000 },
       { name: "Toby Collyer", pos: 'CDM', ovr: 66, age: 20, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 5000000, wage: 26000 },
-      { name: "Alejandro Garnacho", pos: 'LW', ovr: 79, age: 23, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 50000000, wage: 204000 },
       { name: "Amad Diallo", pos: 'RW', ovr: 76, age: 26, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 22000000, wage: 101000 },
       { name: "Antony", pos: 'RW', ovr: 77, age: 29, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 20000000, wage: 96000 },
       { name: "Marcus Rashford", pos: 'LW', ovr: 81, age: 32, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 55000000, wage: 224000 },
-      { name: "Rasmus H\u00f8jlund", pos: 'ST', ovr: 78, age: 21, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 65000000, wage: 254000 },
-      { name: "Joshua Zirkzee", pos: 'ST', ovr: 79, age: 24, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 42000000, wage: 176000 }
+      { name: "Joshua Zirkzee", pos: 'ST', ovr: 79, age: 24, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 42000000, wage: 176000 },
+      { name: "Matheus Cunha", pos: 'CAM', ovr: 84, age: 27, nat: '🇧🇷 Brazil', val: 65000000, wage: 235000 },
+      { name: "Bryan Mbeumo", pos: 'RW', ovr: 84, age: 27, nat: '🇨🇲 Cameroon', val: 65000000, wage: 225000 },
+      { name: "Benjamin Šeško", pos: 'ST', ovr: 84, age: 23, nat: '🇸🇮 Slovenia', val: 75000000, wage: 220000 },
+      { name: "Carlos Baleba", pos: 'CDM', ovr: 82, age: 22, nat: '🇨🇲 Cameroon', val: 65000000, wage: 185000 },
+      { name: "Youri Tielemans", pos: 'CM', ovr: 83, age: 29, nat: '🇧🇪 Belgium', val: 42000000, wage: 195000 },
+      { name: "Andrey Santos", pos: 'CM', ovr: 80, age: 22, nat: '🇧🇷 Brazil', val: 48000000, wage: 160000 }
     ]},
 
     // newcastle
@@ -523,17 +507,13 @@ function generateRoster() {
       { name: "Tino Livramento", pos: 'RB', ovr: 77, age: 21, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 35000000, wage: 148000 },
       { name: "Lewis Hall", pos: 'LB', ovr: 76, age: 24, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 22000000, wage: 101000 },
       { name: "Matt Targett", pos: 'LB', ovr: 75, age: 27, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 8000000, wage: 50000 },
-      { name: "Bruno Guimar\u00e3es", pos: 'CM', ovr: 85, age: 30, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 85000000, wage: 335000 },
-      { name: "Sandro Tonali", pos: 'CM', ovr: 85, age: 19, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 60000000, wage: 248000 },
       { name: "Joelinton", pos: 'CM', ovr: 82, age: 22, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 42000000, wage: 180000 },
       { name: "Sean Longstaff", pos: 'CM', ovr: 77, age: 25, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 20000000, wage: 96000 },
       { name: "Joe Willock", pos: 'CM', ovr: 77, age: 28, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 22000000, wage: 102000 },
       { name: "Lewis Miley", pos: 'CM', ovr: 73, age: 31, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 15000000, wage: 72000 },
-      { name: "Anthony Gordon", pos: 'LW', ovr: 82, age: 20, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 60000000, wage: 243000 },
       { name: "Harvey Barnes", pos: 'LW', ovr: 79, age: 23, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 30000000, wage: 134000 },
       { name: "Jacob Murphy", pos: 'RM', ovr: 76, age: 26, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 12000000, wage: 66000 },
       { name: "Miguel Almir\u00f3n", pos: 'RW', ovr: 77, age: 29, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 15000000, wage: 78000 },
-      { name: "Alexander Isak", pos: 'ST', ovr: 85, age: 32, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 75000000, wage: 300000 },
       { name: "Callum Wilson", pos: 'ST', ovr: 79, age: 21, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 10000000, wage: 64000 },
       { name: "William Osula", pos: 'ST', ovr: 68, age: 24, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 5000000, wage: 30000 }
     ]},
@@ -553,7 +533,6 @@ function generateRoster() {
       { name: "Harry Toffolo", pos: 'LB', ovr: 73, age: 21, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 4000000, wage: 34000 },
       { name: "Ibrahim Sangar\u00e9", pos: 'CDM', ovr: 77, age: 24, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 25000000, wage: 113000 },
       { name: "Danilo", pos: 'CM', ovr: 76, age: 27, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 22000000, wage: 101000 },
-      { name: "Elliot Anderson", pos: 'CM', ovr: 75, age: 30, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 20000000, wage: 92000 },
       { name: "Ryan Yates", pos: 'CM', ovr: 75, age: 19, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 10000000, wage: 58000 },
       { name: "Nicolas Dom\u00ednguez", pos: 'CM', ovr: 77, age: 22, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 18000000, wage: 88000 },
       { name: "Morgan Gibbs-White", pos: 'CAM', ovr: 81, age: 25, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 45000000, wage: 189000 },
@@ -600,14 +579,12 @@ function generateRoster() {
       { name: "Guglielmo Vicario", pos: 'GK', ovr: 84, age: 19, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 35000000, wage: 158000 },
       { name: "Fraser Forster", pos: 'GK', ovr: 73, age: 22, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 1000000, wage: 23000 },
       { name: "Brandon Austin", pos: 'GK', ovr: 66, age: 25, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 1000000, wage: 12000 },
-      { name: "Cristian Romero", pos: 'CB', ovr: 84, age: 28, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 65000000, wage: 264000 },
       { name: "Micky van de Ven", pos: 'CB', ovr: 82, age: 31, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 55000000, wage: 226000 },
       { name: "Radu Dragusin", pos: 'CB', ovr: 76, age: 20, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 25000000, wage: 112000 },
       { name: "Ben Davies", pos: 'CB', ovr: 76, age: 23, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 8000000, wage: 52000 },
       { name: "Pedro Porro", pos: 'RB', ovr: 83, age: 26, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 45000000, wage: 192000 },
       { name: "Archie Gray", pos: 'RB', ovr: 74, age: 29, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 25000000, wage: 108000 },
       { name: "Destiny Udogie", pos: 'LB', ovr: 82, age: 32, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 45000000, wage: 190000 },
-      { name: "Djed Spence", pos: 'RB', ovr: 73, age: 21, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 8000000, wage: 48000 },
       { name: "Yves Bissouma", pos: 'CDM', ovr: 81, age: 24, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 35000000, wage: 154000 },
       { name: "Rodrigo Bentancur", pos: 'CM', ovr: 81, age: 27, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 35000000, wage: 154000 },
       { name: "Pape Matar Sarr", pos: 'CM', ovr: 79, age: 30, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 40000000, wage: 168000 },
@@ -615,12 +592,16 @@ function generateRoster() {
       { name: "Lucas Bergvall", pos: 'CM', ovr: 74, age: 22, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 20000000, wage: 91000 },
       { name: "Dejan Kulusevski", pos: 'RW', ovr: 82, age: 25, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 55000000, wage: 226000 },
       { name: "Brennan Johnson", pos: 'RW', ovr: 79, age: 28, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 38000000, wage: 162000 },
-      { name: "Son Heung-min", pos: 'LW', ovr: 87, age: 31, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 45000000, wage: 198000 },
       { name: "Timo Werner", pos: 'LW', ovr: 78, age: 20, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 15000000, wage: 80000 },
       { name: "Wilson Odobert", pos: 'LW', ovr: 74, age: 23, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 15000000, wage: 74000 },
       { name: "Dominic Solanke", pos: 'ST', ovr: 81, age: 26, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 45000000, wage: 189000 },
       { name: "Richarlison", pos: 'ST', ovr: 80, age: 29, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 35000000, wage: 152000 },
-      { name: "Will Lankshear", pos: 'ST', ovr: 64, age: 32, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 3000000, wage: 16000 }
+      { name: "Will Lankshear", pos: 'ST', ovr: 64, age: 32, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 3000000, wage: 16000 },
+      { name: "Xavi Simons", pos: 'CAM', ovr: 85, age: 23, nat: '🇳🇱 Netherlands', val: 80000000, wage: 245000 },
+      { name: "Sandro Tonali", pos: 'CM', ovr: 86, age: 26, nat: '🇮🇹 Italy', val: 85000000, wage: 275000 },
+      { name: "Savinho", pos: 'RW', ovr: 83, age: 22, nat: '🇧🇷 Brazil', val: 65000000, wage: 210000 },
+      { name: "Mohammed Kudus", pos: 'RW', ovr: 83, age: 26, nat: '🇬🇭 Ghana', val: 55000000, wage: 200000 },
+      { name: "Mykhailo Mudryk", pos: 'LW', ovr: 79, age: 25, nat: '🇺🇦 Ukraine', val: 32000000, wage: 145000 }
     ]},
 
     // west_ham
@@ -640,7 +621,6 @@ function generateRoster() {
       { name: "Carlos Soler", pos: 'CM', ovr: 78, age: 27, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 20000000, wage: 97000 },
       { name: "Lucas Paquet\u00e1", pos: 'CAM', ovr: 82, age: 30, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 65000000, wage: 260000 },
       { name: "Andy Irving", pos: 'CM', ovr: 70, age: 19, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 3000000, wage: 26000 },
-      { name: "Mohammed Kudus", pos: 'RM', ovr: 83, age: 22, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 50000000, wage: 210000 },
       { name: "Jarrod Bowen", pos: 'RM', ovr: 83, age: 25, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 50000000, wage: 210000 },
       { name: "Crysencio Summerville", pos: 'LW', ovr: 78, age: 28, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 25000000, wage: 114000 },
       { name: "Luis Guilherme", pos: 'RM', ovr: 71, age: 31, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 12000000, wage: 58000 },
@@ -663,7 +643,6 @@ function generateRoster() {
       { name: "Rayan A\u00eft-Nouri", pos: 'LB', ovr: 79, age: 32, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 35000000, wage: 151000 },
       { name: "Matt Doherty", pos: 'RB', ovr: 74, age: 21, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 4000000, wage: 35000 },
       { name: "Andr\u00e9", pos: 'CDM', ovr: 78, age: 24, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 25000000, wage: 114000 },
-      { name: "Jo\u00e3o Gomes", pos: 'CM', ovr: 78, age: 27, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 38000000, wage: 160000 },
       { name: "Mario Lemina", pos: 'CM', ovr: 78, age: 30, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 12000000, wage: 69000 },
       { name: "Jean-Ricner Bellegarde", pos: 'CM', ovr: 75, age: 19, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 15000000, wage: 75000 },
       { name: "Tommy Doyle", pos: 'CM', ovr: 74, age: 22, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 10000000, wage: 56000 },
@@ -672,7 +651,6 @@ function generateRoster() {
       { name: "Gon\u00e7alo Guedes", pos: 'LW', ovr: 76, age: 31, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 12000000, wage: 66000 },
       { name: "Rodrigo Gomes", pos: 'RM', ovr: 74, age: 20, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 10000000, wage: 56000 },
       { name: "Carlos Forbs", pos: 'LW', ovr: 72, age: 23, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 8000000, wage: 46000 },
-      { name: "Matheus Cunha", pos: 'ST', ovr: 81, age: 26, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 45000000, wage: 189000 },
       { name: "J\u00f8rgen Strand Larsen", pos: 'ST', ovr: 77, age: 29, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 20000000, wage: 96000 },
       { name: "Hwang Hee-chan", pos: 'ST', ovr: 77, age: 32, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 22000000, wage: 102000 },
       { name: "Sasa Kalajdzic", pos: 'ST', ovr: 74, age: 21, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿', val: 6000000, wage: 42000 }
@@ -686,23 +664,26 @@ function generateRoster() {
       { name: "Antonio R\u00fcdiger", pos: 'CB', ovr: 88, age: 28, nat: '🇪🇸', val: 25000000, wage: 130000 },
       { name: "\u00c9der Milit\u00e3o", pos: 'CB', ovr: 85, age: 31, nat: '🇪🇸', val: 60000000, wage: 248000 },
       { name: "David Alaba", pos: 'CB', ovr: 84, age: 20, nat: '🇦🇹 Austria', val: 15000000, wage: 88000 },
-      { name: "Jesus Vallejo", pos: 'CB', ovr: 72, age: 23, nat: '🇪🇸 Spain', val: 2000000, wage: 25000 },
       { name: "Dani Carvajal", pos: 'RB', ovr: 86, age: 26, nat: '🇪🇸 Spain', val: 12000000, wage: 81000 },
-      { name: "Lucas V\u00e1zquez", pos: 'RB', ovr: 79, age: 29, nat: '🇪🇸', val: 5000000, wage: 46000 },
       { name: "Ferland Mendy", pos: 'LB', ovr: 82, age: 32, nat: '🇫🇷 France', val: 22000000, wage: 110000 },
       { name: "Fran Garc\u00eda", pos: 'LB', ovr: 78, age: 21, nat: '🇪🇸', val: 15000000, wage: 80000 },
       { name: "Aurelien Tchouam\u00e9ni", pos: 'CDM', ovr: 85, age: 24, nat: '🇪🇸', val: 100000000, wage: 388000 },
       { name: "Eduardo Camavinga", pos: 'CM', ovr: 83, age: 27, nat: '🇫🇷 France', val: 100000000, wage: 384000 },
       { name: "Federico Valverde", pos: 'CM', ovr: 88, age: 30, nat: '🇺🇾 Uruguay', val: 130000000, wage: 497000 },
       { name: "Jude Bellingham", pos: 'CAM', ovr: 90, age: 19, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 180000000, wage: 675000 },
-      { name: "Luka Modri\u0107", pos: 'CM', ovr: 86, age: 22, nat: '🇪🇸', val: 6000000, wage: 60000 },
-      { name: "Dani Ceballos", pos: 'CM', ovr: 78, age: 25, nat: '🇪🇸 Spain', val: 12000000, wage: 69000 },
       { name: "Arda G\u00fcler", pos: 'CAM', ovr: 78, age: 28, nat: '🇪🇸', val: 45000000, wage: 184000 },
       { name: "Brahim D\u00edaz", pos: 'CAM', ovr: 82, age: 31, nat: '🇪🇸', val: 40000000, wage: 173000 },
       { name: "Vin\u00edcius Jr.", pos: 'LW', ovr: 91, age: 20, nat: '🇪🇸', val: 170000000, wage: 642000 },
       { name: "Rodrygo", pos: 'RW', ovr: 86, age: 23, nat: '🇧🇷 Brazil', val: 110000000, wage: 424000 },
       { name: "Kylian Mbapp\u00e9", pos: 'ST', ovr: 92, age: 26, nat: '🇪🇸', val: 180000000, wage: 678000 },
-      { name: "Endrick", pos: 'ST', ovr: 77, age: 29, nat: '🇧🇷 Brazil', val: 60000000, wage: 236000 }
+      { name: "Endrick", pos: 'ST', ovr: 77, age: 29, nat: '🇧🇷 Brazil', val: 60000000, wage: 236000 },
+      { name: "Trent Alexander-Arnold", pos: 'RB', ovr: 87, age: 27, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 75000000, wage: 310000 },
+      { name: "Ibrahima Konaté", pos: 'CB', ovr: 86, age: 27, nat: '🇫🇷 France', val: 65000000, wage: 260000 },
+      { name: "Dean Huijsen", pos: 'CB', ovr: 83, age: 21, nat: '🇪🇸 Spain', val: 55000000, wage: 190000 },
+      { name: "Marc Cucurella", pos: 'LB', ovr: 84, age: 28, nat: '🇪🇸 Spain', val: 50000000, wage: 210000 },
+      { name: "Denzel Dumfries", pos: 'RB', ovr: 84, age: 30, nat: '🇳🇱 Netherlands', val: 40000000, wage: 185000 },
+      { name: "Bernardo Silva", pos: 'CAM', ovr: 88, age: 32, nat: '🇵🇹 Portugal', val: 65000000, wage: 300000 },
+      { name: "Yan Diomande", pos: 'RW', ovr: 82, age: 20, nat: '🇨🇮 Ivory Coast', val: 85000000, wage: 175000 }
     ]},
 
     // barcelona
@@ -714,11 +695,9 @@ function generateRoster() {
       { name: "Ronald Ara\u00fajo", pos: 'CB', ovr: 85, age: 31, nat: '🇪🇸', val: 70000000, wage: 282000 },
       { name: "Jules Kound\u00e9", pos: 'RB', ovr: 85, age: 20, nat: '🇪🇸', val: 60000000, wage: 248000 },
       { name: "Andreas Christensen", pos: 'CB', ovr: 83, age: 23, nat: '🇩🇰 Denmark', val: 30000000, wage: 140000 },
-      { name: "Inigo Mart\u00ednez", pos: 'CB', ovr: 81, age: 26, nat: '🇪🇸', val: 5000000, wage: 49000 },
       { name: "Pau Cubars\u00ed", pos: 'CB', ovr: 79, age: 29, nat: '🇪🇸', val: 40000000, wage: 168000 },
       { name: "Eric Garc\u00eda", pos: 'CB', ovr: 77, age: 32, nat: '🇪🇸', val: 18000000, wage: 88000 },
       { name: "Alejandro Balde", pos: 'LB', ovr: 81, age: 21, nat: '🇪🇸 Spain', val: 40000000, wage: 172000 },
-      { name: "H\u00e9ctor Fort", pos: 'RB', ovr: 72, age: 24, nat: '🇪🇸', val: 10000000, wage: 53000 },
       { name: "Gerard Mart\u00edn", pos: 'LB', ovr: 68, age: 27, nat: '🇪🇸', val: 4000000, wage: 26000 },
       { name: "Frenkie de Jong", pos: 'CM', ovr: 87, age: 30, nat: '🇳🇱 Netherlands', val: 70000000, wage: 286000 },
       { name: "Pedri", pos: 'CM', ovr: 86, age: 19, nat: '🇪🇸 Spain', val: 90000000, wage: 354000 },
@@ -732,8 +711,11 @@ function generateRoster() {
       { name: "Raphinha", pos: 'LW', ovr: 86, age: 29, nat: '🇧🇷 Brazil', val: 60000000, wage: 249000 },
       { name: "Ferran Torres", pos: 'LW', ovr: 80, age: 32, nat: '🇪🇸 Spain', val: 30000000, wage: 135000 },
       { name: "Ansu Fati", pos: 'LW', ovr: 77, age: 21, nat: '🇪🇸 Spain', val: 25000000, wage: 113000 },
-      { name: "Robert Lewandowski", pos: 'ST', ovr: 88, age: 24, nat: '🇵🇱 Poland', val: 15000000, wage: 94000 },
-      { name: "Pau V\u00edctor", pos: 'ST', ovr: 72, age: 27, nat: '🇪🇸', val: 5000000, wage: 36000 }
+      { name: "Pau V\u00edctor", pos: 'ST', ovr: 72, age: 27, nat: '🇪🇸', val: 5000000, wage: 36000 },
+      { name: "Rodri", pos: 'CDM', ovr: 91, age: 30, nat: '🇪🇸 Spain', val: 110000000, wage: 380000 },
+      { name: "Gabriel Jesus", pos: 'ST', ovr: 82, age: 29, nat: '🇧🇷 Brazil', val: 38000000, wage: 195000 },
+      { name: "Joan García", pos: 'GK', ovr: 83, age: 25, nat: '🇪🇸 Spain', val: 40000000, wage: 150000 },
+      { name: "Anthony Gordon", pos: 'LW', ovr: 84, age: 25, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 75000000, wage: 230000 }
     ]},
 
     // atletico_madrid
@@ -743,24 +725,24 @@ function generateRoster() {
       { name: "Jos\u00e9 Mar\u00eda Gim\u00e9nez", pos: 'CB', ovr: 83, age: 25, nat: '🇪🇸', val: 25000000, wage: 122000 },
       { name: "Robin Le Normand", pos: 'CB', ovr: 82, age: 28, nat: '🇪🇸', val: 40000000, wage: 173000 },
       { name: "Clement Lenglet", pos: 'CB', ovr: 77, age: 31, nat: '🇪🇸', val: 10000000, wage: 60000 },
-      { name: "Axel Witsel", pos: 'CB', ovr: 80, age: 20, nat: '🇪🇸', val: 4000000, wage: 44000 },
-      { name: "C\u00e9sar Azpilicueta", pos: 'CB', ovr: 78, age: 23, nat: '🇪🇸', val: 3000000, wage: 38000 },
       { name: "Nahuel Molina", pos: 'RB', ovr: 79, age: 26, nat: '🇪🇸', val: 28000000, wage: 126000 },
       { name: "Marcos Llorente", pos: 'RB', ovr: 84, age: 29, nat: '🇪🇸', val: 30000000, wage: 141000 },
-      { name: "Samuel Lino", pos: 'LM', ovr: 81, age: 32, nat: '🇪🇸', val: 30000000, wage: 136000 },
       { name: "Reinildo Mandava", pos: 'LB', ovr: 78, age: 21, nat: '🇪🇸', val: 10000000, wage: 62000 },
       { name: "Javi Gal\u00e1n", pos: 'LB', ovr: 76, age: 24, nat: '🇪🇸', val: 6000000, wage: 45000 },
       { name: "Koke", pos: 'CM', ovr: 82, age: 27, nat: '🇪🇸', val: 12000000, wage: 75000 },
-      { name: "Rodrigo De Paul", pos: 'CM', ovr: 84, age: 30, nat: '🇪🇸', val: 30000000, wage: 141000 },
       { name: "Conor Gallagher", pos: 'CM', ovr: 81, age: 19, nat: '🇪🇸', val: 50000000, wage: 206000 },
       { name: "Pablo Barrios", pos: 'CM', ovr: 77, age: 22, nat: '🇪🇸', val: 30000000, wage: 130000 },
-      { name: "Thomas Lemar", pos: 'CM', ovr: 78, age: 25, nat: '🇪🇸', val: 10000000, wage: 62000 },
       { name: "Rodrigo Riquelme", pos: 'LM', ovr: 78, age: 28, nat: '🇪🇸', val: 25000000, wage: 114000 },
       { name: "Antoine Griezmann", pos: 'ST', ovr: 88, age: 31, nat: '🇪🇸', val: 25000000, wage: 130000 },
       { name: "Juli\u00e1n Alvarez", pos: 'ST', ovr: 84, age: 20, nat: '🇪🇸', val: 90000000, wage: 351000 },
       { name: "Alexander S\u00f8rloth", pos: 'ST', ovr: 82, age: 23, nat: '🇪🇸', val: 25000000, wage: 120000 },
       { name: "Angel Correa", pos: 'ST', ovr: 82, age: 26, nat: '🇪🇸', val: 18000000, wage: 96000 },
-      { name: "Giuliano Simeone", pos: 'RM', ovr: 71, age: 29, nat: '🇪🇸', val: 5000000, wage: 34000 }
+      { name: "Giuliano Simeone", pos: 'RM', ovr: 71, age: 29, nat: '🇪🇸', val: 5000000, wage: 34000 },
+      { name: "Cristian Romero", pos: 'CB', ovr: 86, age: 28, nat: '🇦🇷 Argentina', val: 65000000, wage: 240000 },
+      { name: "Álex Baena", pos: 'LM', ovr: 84, age: 25, nat: '🇪🇸 Spain', val: 55000000, wage: 195000 },
+      { name: "Ademola Lookman", pos: 'LW', ovr: 85, age: 29, nat: '🇳🇬 Nigeria', val: 60000000, wage: 215000 },
+      { name: "Kang-in Lee", pos: 'CAM', ovr: 81, age: 25, nat: '🇰🇷 South Korea', val: 35000000, wage: 150000 },
+      { name: "Jonathan David", pos: 'ST', ovr: 83, age: 26, nat: '🇨🇦 Canada', val: 50000000, wage: 195000 }
     ]},
 
     // athletic_bilbao
@@ -832,7 +814,6 @@ function generateRoster() {
       { name: "Santi Comesa\u00f1a", pos: 'CM', ovr: 77, age: 24, nat: '🇪🇸', val: 10000000, wage: 60000 },
       { name: "Pape Gueye", pos: 'CM', ovr: 77, age: 27, nat: '🇪🇸', val: 12000000, wage: 68000 },
       { name: "Ramon Terrats", pos: 'CM', ovr: 73, age: 30, nat: '🇪🇸', val: 5000000, wage: 37000 },
-      { name: "\u00c1lex Baena", pos: 'CAM', ovr: 82, age: 19, nat: '🇪🇸', val: 50000000, wage: 208000 },
       { name: "Yeremy Pino", pos: 'RM', ovr: 79, age: 22, nat: '🇪🇸', val: 30000000, wage: 134000 },
       { name: "Nicolas P\u00e9p\u00e9", pos: 'RM', ovr: 76, age: 25, nat: '🇪🇸', val: 10000000, wage: 59000 },
       { name: "Ilias Akhomach", pos: 'RW', ovr: 74, age: 28, nat: '🇪🇸', val: 12000000, wage: 63000 },
@@ -945,7 +926,6 @@ function generateRoster() {
 
     // espanyol
     { club: 'espanyol', list: [
-      { name: "Joan Garc\u00eda", pos: 'GK', ovr: 76, age: 19, nat: '🇪🇸', val: 15000000, wage: 76000 },
       { name: "Fernando Pacheco", pos: 'GK', ovr: 74, age: 22, nat: '🇪🇸', val: 2000000, wage: 28000 },
       { name: "Leandro Cabrera", pos: 'CB', ovr: 74, age: 25, nat: '🇪🇸', val: 3000000, wage: 32000 },
       { name: "Marash Kumbulla", pos: 'CB', ovr: 74, age: 28, nat: '🇪🇸', val: 8000000, wage: 49000 },
@@ -1181,7 +1161,6 @@ function generateRoster() {
       { name: "Josip Stanisic", pos: 'RB', ovr: 77, age: 24, nat: '🇭🇷 Croatia', val: 25000000, wage: 113000 },
       { name: "Joshua Kimmich", pos: 'CDM', ovr: 86, age: 27, nat: '🇩🇪 Germany', val: 50000000, wage: 214000 },
       { name: "Joao Palhinha", pos: 'CDM', ovr: 85, age: 30, nat: '🇵🇹 Portugal', val: 55000000, wage: 230000 },
-      { name: "Leon Goretzka", pos: 'CM', ovr: 83, age: 19, nat: '🇩🇪 Germany', val: 30000000, wage: 140000 },
       { name: "Konrad Laimer", pos: 'RB', ovr: 82, age: 22, nat: '🇦🇹 Austria', val: 28000000, wage: 131000 },
       { name: "Aleksandar Pavlovic", pos: 'CM', ovr: 77, age: 25, nat: '🇩🇪 Germany', val: 40000000, wage: 166000 },
       { name: "Jamal Musiala", pos: 'CAM', ovr: 87, age: 28, nat: '🇩🇪 Germany', val: 130000000, wage: 496000 },
@@ -1200,12 +1179,9 @@ function generateRoster() {
       { name: "Lukas Hradecky", pos: 'GK', ovr: 83, age: 19, nat: '🇩🇪', val: 5000000, wage: 52000 },
       { name: "Matej Kovar", pos: 'GK', ovr: 75, age: 22, nat: '🇩🇪', val: 8000000, wage: 50000 },
       { name: "Niklas Lomb", pos: 'GK', ovr: 66, age: 25, nat: '🇩🇪', val: 500000, wage: 11000 },
-      { name: "Jonathan Tah", pos: 'CB', ovr: 84, age: 28, nat: '🇩🇪', val: 30000000, wage: 141000 },
       { name: "Edmond Tapsoba", pos: 'CB', ovr: 83, age: 31, nat: '🇩🇪', val: 45000000, wage: 192000 },
-      { name: "Piero Hincapi\u00e9", pos: 'CB', ovr: 81, age: 20, nat: '🇩🇪', val: 40000000, wage: 172000 },
       { name: "Jeanu\u00ebl Belocian", pos: 'CB', ovr: 73, age: 23, nat: '🇩🇪', val: 15000000, wage: 72000 },
       { name: "Sadik Fofana", pos: 'CB', ovr: 68, age: 26, nat: '🇩🇪', val: 2000000, wage: 19000 },
-      { name: "Jeremie Frimpong", pos: 'RWB', ovr: 84, age: 29, nat: '🇩🇪', val: 50000000, wage: 211000 },
       { name: "Nordi Mukiele", pos: 'RB', ovr: 77, age: 32, nat: '🇩🇪', val: 15000000, wage: 78000 },
       { name: "Alejandro Grimaldo", pos: 'LWB', ovr: 86, age: 21, nat: '🇩🇪', val: 45000000, wage: 196000 },
       { name: "Arthur", pos: 'RB', ovr: 71, age: 24, nat: '🇩🇪', val: 6000000, wage: 38000 },
@@ -1213,7 +1189,6 @@ function generateRoster() {
       { name: "Exequiel Palacios", pos: 'CM', ovr: 84, age: 30, nat: '🇩🇪', val: 45000000, wage: 194000 },
       { name: "Robert Andrich", pos: 'CDM', ovr: 82, age: 19, nat: '🇩🇪', val: 18000000, wage: 96000 },
       { name: "Aleix Garc\u00eda", pos: 'CM', ovr: 81, age: 22, nat: '🇩🇪', val: 25000000, wage: 119000 },
-      { name: "Florian Wirtz", pos: 'CAM', ovr: 89, age: 25, nat: '🇩🇪', val: 130000000, wage: 498000 },
       { name: "Jonas Hofmann", pos: 'RM', ovr: 81, age: 28, nat: '🇩🇪', val: 12000000, wage: 74000 },
       { name: "Amine Adli", pos: 'RW', ovr: 78, age: 31, nat: '🇩🇪', val: 25000000, wage: 114000 },
       { name: "Martin Terrier", pos: 'LW', ovr: 80, age: 20, nat: '🇩🇪', val: 20000000, wage: 100000 },
@@ -1268,7 +1243,6 @@ function generateRoster() {
       { name: "Arthur Vermeeren", pos: 'CM', ovr: 75, age: 30, nat: '🇩🇪', val: 25000000, wage: 110000 },
       { name: "Kevin Kampl", pos: 'CM', ovr: 77, age: 19, nat: '🇩🇪', val: 5000000, wage: 43000 },
       { name: "Assan Ou\u00e9draogo", pos: 'CM', ovr: 72, age: 22, nat: '🇩🇪', val: 15000000, wage: 70000 },
-      { name: "Xavi Simons", pos: 'CAM', ovr: 84, age: 25, nat: '🇩🇪', val: 80000000, wage: 316000 },
       { name: "Christoph Baumgartner", pos: 'CAM', ovr: 79, age: 28, nat: '🇩🇪', val: 18000000, wage: 92000 },
       { name: "Eljif Elmas", pos: 'CAM', ovr: 77, age: 31, nat: '🇩🇪', val: 18000000, wage: 88000 },
       { name: "Antonio Nusa", pos: 'LW', ovr: 75, age: 20, nat: '🇩🇪', val: 22000000, wage: 100000 },
@@ -1300,8 +1274,6 @@ function generateRoster() {
       { name: "Can Uzun", pos: 'CAM', ovr: 73, age: 28, nat: '🇩🇪', val: 15000000, wage: 72000 },
       { name: "Eric Junior Dina Ebimbe", pos: 'RM', ovr: 77, age: 31, nat: '🇩🇪', val: 18000000, wage: 88000 },
       { name: "Ansgar Knauff", pos: 'RM', ovr: 75, age: 20, nat: '🇩🇪', val: 12000000, wage: 64000 },
-      { name: "Omar Marmoush", pos: 'ST', ovr: 79, age: 23, nat: '🇩🇪', val: 40000000, wage: 168000 },
-      { name: "Hugo Ekitike", pos: 'ST', ovr: 76, age: 26, nat: '🇩🇪', val: 30000000, wage: 129000 },
       { name: "Igor Matanovic", pos: 'ST', ovr: 73, age: 29, nat: '🇩🇪', val: 10000000, wage: 54000 }
     ]},
 
@@ -1648,7 +1620,6 @@ function generateRoster() {
       { name: "Francesco Acerbi", pos: 'CB', ovr: 82, age: 23, nat: '🇮🇹 Italy', val: 4000000, wage: 47000 },
       { name: "Yann Bisseck", pos: 'CB', ovr: 77, age: 26, nat: '🇩🇪 Germany', val: 25000000, wage: 113000 },
       { name: "Tomas Palacios", pos: 'CB', ovr: 68, age: 29, nat: '🇦🇷 Argentina', val: 5000000, wage: 30000 },
-      { name: "Denzel Dumfries", pos: 'RWB', ovr: 82, age: 32, nat: '🇳🇱 Netherlands', val: 28000000, wage: 131000 },
       { name: "Matteo Darmian", pos: 'RWB', ovr: 79, age: 21, nat: '🇮🇹 Italy', val: 5000000, wage: 46000 },
       { name: "Federico Dimarco", pos: 'LWB', ovr: 84, age: 24, nat: '🇮🇹 Italy', val: 50000000, wage: 211000 },
       { name: "Carlos Augusto", pos: 'LWB', ovr: 79, age: 27, nat: '🇧🇷 Brazil', val: 22000000, wage: 106000 },
@@ -1662,7 +1633,11 @@ function generateRoster() {
       { name: "Lautaro Mart\u00ednez", pos: 'ST', ovr: 89, age: 23, nat: '🇮🇹', val: 110000000, wage: 428000 },
       { name: "Marcus Thuram", pos: 'ST', ovr: 84, age: 26, nat: '🇫🇷 France', val: 65000000, wage: 264000 },
       { name: "Mehdi Taremi", pos: 'ST', ovr: 80, age: 29, nat: '🇮🇷 Iran', val: 10000000, wage: 65000 },
-      { name: "Joaqu\u00edn Correa", pos: 'ST', ovr: 75, age: 32, nat: '🇮🇹', val: 5000000, wage: 40000 }
+      { name: "Joaqu\u00edn Correa", pos: 'ST', ovr: 75, age: 32, nat: '🇮🇹', val: 5000000, wage: 40000 },
+      { name: "John Stones", pos: 'CB', ovr: 84, age: 32, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 32000000, wage: 210000 },
+      { name: "Manuel Akanji", pos: 'CB', ovr: 84, age: 31, nat: '🇨🇭 Switzerland', val: 40000000, wage: 200000 },
+      { name: "Curtis Jones", pos: 'CM', ovr: 81, age: 25, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 42000000, wage: 165000 },
+      { name: "Djed Spence", pos: 'RB', ovr: 79, age: 26, nat: '🏴󠁧󠁢󠁥󠁮󠁧󠁿 England', val: 28000000, wage: 125000 }
     ]},
 
     // juventus
@@ -1691,7 +1666,8 @@ function generateRoster() {
       { name: "Kenan Yildiz", pos: 'CAM', ovr: 77, age: 26, nat: '🇮🇹', val: 40000000, wage: 166000 },
       { name: "Samuel Mbangula", pos: 'LW', ovr: 70, age: 29, nat: '🇮🇹', val: 8000000, wage: 43000 },
       { name: "Dusan Vlahovi\u0107", pos: 'ST', ovr: 84, age: 32, nat: '🇮🇹', val: 65000000, wage: 264000 },
-      { name: "Arkadiusz Milik", pos: 'ST', ovr: 77, age: 21, nat: '🇮🇹', val: 7000000, wage: 50000 }
+      { name: "Arkadiusz Milik", pos: 'ST', ovr: 77, age: 21, nat: '🇮🇹', val: 7000000, wage: 50000 },
+      { name: "Loïs Openda", pos: 'ST', ovr: 84, age: 26, nat: '🇧🇪 Belgium', val: 60000000, wage: 220000 }
     ]},
 
     // ac_milan
@@ -1706,11 +1682,9 @@ function generateRoster() {
       { name: "Davide Calabria", pos: 'RB', ovr: 78, age: 26, nat: '🇮🇹', val: 12000000, wage: 69000 },
       { name: "Emerson Royal", pos: 'RB', ovr: 77, age: 29, nat: '🇮🇹', val: 18000000, wage: 88000 },
       { name: "Alessandro Florenzi", pos: 'RB', ovr: 76, age: 32, nat: '🇮🇹', val: 4000000, wage: 38000 },
-      { name: "Theo Hern\u00e1ndez", pos: 'LB', ovr: 87, age: 21, nat: '🇮🇹', val: 60000000, wage: 250000 },
       { name: "Filippo Terracciano", pos: 'LB', ovr: 72, age: 24, nat: '🇮🇹', val: 5000000, wage: 36000 },
       { name: "Youssouf Fofana", pos: 'CDM', ovr: 80, age: 27, nat: '🇮🇹', val: 30000000, wage: 135000 },
       { name: "Isma\u00ebl Bennacer", pos: 'CDM', ovr: 81, age: 30, nat: '🇮🇹', val: 30000000, wage: 136000 },
-      { name: "Tijjani Reijnders", pos: 'CM', ovr: 82, age: 19, nat: '🇮🇹', val: 40000000, wage: 173000 },
       { name: "Ruben Loftus-Cheek", pos: 'CM', ovr: 79, age: 22, nat: '🇮🇹', val: 20000000, wage: 98000 },
       { name: "Yunusa Musah", pos: 'CM', ovr: 76, age: 25, nat: '🇮🇹', val: 22000000, wage: 101000 },
       { name: "Kevin Zeroli", pos: 'CM', ovr: 65, age: 28, nat: '🇮🇹', val: 3000000, wage: 18000 },
@@ -1720,7 +1694,10 @@ function generateRoster() {
       { name: "Noah Okafor", pos: 'LW', ovr: 77, age: 26, nat: '🇮🇹', val: 18000000, wage: 88000 },
       { name: "\u00c1lvaro Morata", pos: 'ST', ovr: 83, age: 29, nat: '🇮🇹', val: 16000000, wage: 90000 },
       { name: "Tammy Abraham", pos: 'ST', ovr: 78, age: 32, nat: '🇮🇹', val: 20000000, wage: 97000 },
-      { name: "Francesco Camarda", pos: 'ST', ovr: 66, age: 21, nat: '🇮🇹', val: 10000000, wage: 44000 }
+      { name: "Francesco Camarda", pos: 'ST', ovr: 66, age: 21, nat: '🇮🇹', val: 10000000, wage: 44000 },
+      { name: "Christopher Nkunku", pos: 'CAM', ovr: 83, age: 28, nat: '🇫🇷 France', val: 45000000, wage: 205000 },
+      { name: "Gonçalo Ramos", pos: 'ST', ovr: 82, age: 25, nat: '🇵🇹 Portugal', val: 50000000, wage: 195000 },
+      { name: "Luka Modrić", pos: 'CM', ovr: 83, age: 41, nat: '🇭🇷 Croatia', val: 8000000, wage: 120000 }
     ]},
 
     // napoli
@@ -1743,11 +1720,12 @@ function generateRoster() {
       { name: "Michael Folorunsho", pos: 'CM', ovr: 76, age: 22, nat: '🇮🇹', val: 15000000, wage: 76000 },
       { name: "Matteo Politano", pos: 'RW', ovr: 79, age: 25, nat: '🇮🇹', val: 12000000, wage: 70000 },
       { name: "David Neres", pos: 'RW', ovr: 78, age: 28, nat: '🇮🇹', val: 25000000, wage: 114000 },
-      { name: "Khvicha Kvaratskhelia", pos: 'LW', ovr: 85, age: 31, nat: '🇮🇹', val: 85000000, wage: 335000 },
       { name: "Cyril Ngonge", pos: 'RW', ovr: 75, age: 20, nat: '🇮🇹', val: 12000000, wage: 64000 },
       { name: "Giacomo Raspadori", pos: 'ST', ovr: 78, age: 23, nat: '🇮🇹', val: 25000000, wage: 114000 },
       { name: "Romelu Lukaku", pos: 'ST', ovr: 82, age: 26, nat: '🇮🇹', val: 30000000, wage: 138000 },
-      { name: "Giovanni Simeone", pos: 'ST', ovr: 76, age: 29, nat: '🇮🇹', val: 12000000, wage: 66000 }
+      { name: "Giovanni Simeone", pos: 'ST', ovr: 76, age: 29, nat: '🇮🇹', val: 12000000, wage: 66000 },
+      { name: "Kevin De Bruyne", pos: 'CAM', ovr: 88, age: 35, nat: '🇧🇪 Belgium', val: 35000000, wage: 260000 },
+      { name: "Rasmus Højlund", pos: 'ST', ovr: 82, age: 23, nat: '🇩🇰 Denmark', val: 52000000, wage: 185000 }
     ]},
 
     // atalanta
@@ -1772,7 +1750,6 @@ function generateRoster() {
       { name: "Ibrahim Sulemana", pos: 'CM', ovr: 72, age: 28, nat: '🇮🇹', val: 6000000, wage: 39000 },
       { name: "Charles De Ketelaere", pos: 'CAM', ovr: 80, age: 31, nat: '🇮🇹', val: 35000000, wage: 152000 },
       { name: "Nicolo Zaniolo", pos: 'CAM', ovr: 76, age: 20, nat: '🇮🇹', val: 20000000, wage: 94000 },
-      { name: "Ademola Lookman", pos: 'ST', ovr: 82, age: 23, nat: '🇮🇹', val: 40000000, wage: 173000 },
       { name: "Mateo Retegui", pos: 'ST', ovr: 79, age: 26, nat: '🇮🇹', val: 28000000, wage: 126000 },
       { name: "Gianluca Scamacca", pos: 'ST', ovr: 80, age: 29, nat: '🇮🇹', val: 30000000, wage: 135000 }
     ]},
@@ -2157,7 +2134,6 @@ function generateRoster() {
 
     // psg
     { club: 'psg', list: [
-      { name: "Gianluigi Donnarumma", pos: 'GK', ovr: 88, age: 19, nat: '🇮🇹 Italy', val: 40000000, wage: 182000 },
       { name: "Matvey Safonov", pos: 'GK', ovr: 78, age: 22, nat: '🇷🇺 Russia', val: 20000000, wage: 97000 },
       { name: "Arnau Tenas", pos: 'GK', ovr: 74, age: 25, nat: '🇪🇸 Spain', val: 8000000, wage: 49000 },
       { name: "Marquinhos", pos: 'CB', ovr: 87, age: 28, nat: '🇧🇷 Brazil', val: 50000000, wage: 216000 },
@@ -2174,13 +2150,12 @@ function generateRoster() {
       { name: "Fabian Ruiz", pos: 'CM', ovr: 82, age: 19, nat: '🇪🇸 Spain', val: 35000000, wage: 156000 },
       { name: "Senny Mayulu", pos: 'CM', ovr: 69, age: 22, nat: '🇫🇷 France', val: 8000000, wage: 42000 },
       { name: "Ousmane Demb\u00e9l\u00e9", pos: 'RW', ovr: 90, age: 25, nat: '🇫🇷', val: 60000000, wage: 255000 },
-      { name: "Kang-in Lee", pos: 'CAM', ovr: 79, age: 28, nat: '🇰🇷 South Korea', val: 30000000, wage: 134000 },
       { name: "Desire Dou\u00e9", pos: 'CAM', ovr: 76, age: 31, nat: '🇫🇷', val: 40000000, wage: 164000 },
-      { name: "Bradley Barcola", pos: 'LW', ovr: 82, age: 20, nat: '🇫🇷 France', val: 65000000, wage: 260000 },
       { name: "Marco Asensio", pos: 'RW', ovr: 80, age: 23, nat: '🇪🇸 Spain', val: 20000000, wage: 100000 },
-      { name: "Gon\u00e7alo Ramos", pos: 'ST', ovr: 80, age: 26, nat: '🇫🇷', val: 50000000, wage: 205000 },
       { name: "Randal Kolo Muani", pos: 'ST', ovr: 82, age: 29, nat: '🇫🇷 France', val: 45000000, wage: 190000 },
-      { name: "Ibrahim Mbaye", pos: 'RW', ovr: 65, age: 32, nat: '🇫🇷 France', val: 4000000, wage: 22000 }
+      { name: "Ibrahim Mbaye", pos: 'RW', ovr: 65, age: 32, nat: '🇫🇷 France', val: 4000000, wage: 22000 },
+      { name: "Khvicha Kvaratskhelia", pos: 'LW', ovr: 87, age: 25, nat: '🇬🇪 Georgia', val: 90000000, wage: 290000 },
+      { name: "Lucas Chevalier", pos: 'GK', ovr: 83, age: 25, nat: '🇫🇷 France', val: 45000000, wage: 165000 }
     ]},
 
     // monaco
@@ -2240,7 +2215,6 @@ function generateRoster() {
 
     // lille
     { club: 'lille', list: [
-      { name: "Lucas Chevalier", pos: 'GK', ovr: 80, age: 19, nat: '🇫🇷', val: 30000000, wage: 135000 },
       { name: "Vito Mannone", pos: 'GK', ovr: 71, age: 22, nat: '🇫🇷', val: 1000000, wage: 20000 },
       { name: "Marc-Aur\u00e8le Caillard", pos: 'GK', ovr: 66, age: 25, nat: '🇫🇷', val: 500000, wage: 11000 },
       { name: "Bafod\u00e9 Diakit\u00e9", pos: 'CB', ovr: 78, age: 28, nat: '🇫🇷', val: 20000000, wage: 97000 },
@@ -2253,7 +2227,6 @@ function generateRoster() {
       { name: "Ismaily", pos: 'LB', ovr: 76, age: 21, nat: '🇫🇷', val: 2000000, wage: 31000 },
       { name: "Benjamin Andr\u00e9", pos: 'CDM', ovr: 79, age: 24, nat: '🇫🇷', val: 8000000, wage: 56000 },
       { name: "Angel Gomes", pos: 'CM', ovr: 78, age: 27, nat: '🇫🇷', val: 25000000, wage: 114000 },
-      { name: "Ayyoub Bouaddi", pos: 'CM', ovr: 71, age: 30, nat: '🇫🇷', val: 15000000, wage: 69000 },
       { name: "Ngal'ayel Mukau", pos: 'CM', ovr: 69, age: 19, nat: '🇫🇷', val: 5000000, wage: 31000 },
       { name: "Nabil Bentaleb", pos: 'CM', ovr: 77, age: 22, nat: '🇫🇷', val: 8000000, wage: 54000 },
       { name: "R\u00e9my Cabella", pos: 'CAM', ovr: 77, age: 25, nat: '🇫🇷', val: 5000000, wage: 43000 },
@@ -2261,7 +2234,6 @@ function generateRoster() {
       { name: "Edon Zhegrova", pos: 'RW', ovr: 79, age: 31, nat: '🇫🇷', val: 25000000, wage: 116000 },
       { name: "Osame Sahraoui", pos: 'LW', ovr: 76, age: 20, nat: '🇫🇷', val: 15000000, wage: 76000 },
       { name: "Matias Fernandez-Pardo", pos: 'LW', ovr: 71, age: 23, nat: '🇫🇷', val: 8000000, wage: 44000 },
-      { name: "Jonathan David", pos: 'ST', ovr: 82, age: 26, nat: '🇫🇷', val: 45000000, wage: 190000 },
       { name: "Mohamed Bayo", pos: 'ST', ovr: 73, age: 29, nat: '🇫🇷', val: 5000000, wage: 37000 }
     ]},
 
@@ -2383,7 +2355,6 @@ function generateRoster() {
       { name: "Caleb Wiley", pos: 'LB', ovr: 71, age: 29, nat: '🇫🇷', val: 8000000, wage: 44000 },
       { name: "Thomas Delaine", pos: 'LB', ovr: 72, age: 32, nat: '🇫🇷', val: 2000000, wage: 25000 },
       { name: "Habib Diarra", pos: 'CM', ovr: 76, age: 21, nat: '🇫🇷', val: 20000000, wage: 94000 },
-      { name: "Andrey Santos", pos: 'CM', ovr: 74, age: 24, nat: '🇫🇷', val: 20000000, wage: 91000 },
       { name: "Felix Lemar\u00e9chal", pos: 'CAM', ovr: 71, age: 27, nat: '🇫🇷', val: 6000000, wage: 38000 },
       { name: "Junior Mwanga", pos: 'CM', ovr: 73, age: 30, nat: '🇫🇷', val: 8000000, wage: 48000 },
       { name: "Dilane Bakwa", pos: 'RW', ovr: 75, age: 19, nat: '🇫🇷', val: 18000000, wage: 86000 },
