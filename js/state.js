@@ -61,6 +61,7 @@ class CareerState {
     this.initDomesticCup();
     this.initFixtures();
     this.deduplicateSquads();
+    this.initPlayerContracts();
     this.initSquad();
     this.initSponsorOffers();
     this.initAudio();
@@ -193,6 +194,7 @@ class CareerState {
       this.players = data.players ?? this.players;
       this.myClub = this.clubs.find(c => c.id === this.myClubId) || this.clubs[0];
       this.deduplicateSquads();
+      this.initPlayerContracts();
 
       // Restore redeemed secret codes & auto-detect any already-signed legends
       const savedCodes = new Set(Array.isArray(data.usedSecretCodes) ? data.usedSecretCodes : []);
@@ -436,6 +438,50 @@ class CareerState {
     this.starters = cleanStarters.slice(0, 11);
     const starterIdSet = new Set(this.starters.map(p => p.id));
     this.bench = myPlayers.filter(p => !starterIdSet.has(p.id));
+  }
+
+  initPlayerContracts() {
+    if (!Array.isArray(this.players)) return;
+    this.players.forEach((p, idx) => {
+      if (!p) return;
+      const isLegend = Boolean(p.isSecretLegend || ['legend_cr7', 'legend_messi', 'legend_neymar'].includes(p.id));
+      if (isLegend) {
+        p.isSecretLegend = true;
+        p.permanentContract = true;
+        p.contractYears = null;
+        return;
+      }
+      if (!Number.isFinite(Number(p.contractYears)) || Number(p.contractYears) <= 0) {
+        if (p.clubId === 'FREE_AGENT') {
+          p.contractYears = 0;
+        } else {
+          // Spread 1..5 years so some contracts expire right after Season 1
+          p.contractYears = 1 + ((idx * 7 + (Number(p.age) || 24)) % 5);
+        }
+      }
+    });
+  }
+
+  renewPlayerContract(playerId, years = 3) {
+    const player = this.players.find(p => p.id === playerId && p.clubId === this.myClubId);
+    if (!player) return { ok: false, message: 'Player not found in your squad.' };
+    if (player.isSecretLegend || player.permanentContract) {
+      return { ok: true, message: `${player.name} has a permanent lifetime contract.` };
+    }
+    const signingFee = Math.round((Number(player.wage) || 40000) * 4);
+    if ((this.myClub?.budget || 0) < signingFee) {
+      return { ok: false, message: `Insufficient transfer budget (€${(signingFee / 1000000).toFixed(2)}M signing bonus required).` };
+    }
+    this.myClub.budget -= signingFee;
+    player.contractYears = Math.min(5, Math.max(1, (Number(player.contractYears) || 0) + years));
+    player.morale = Math.min(100, (Number(player.morale) || 75) + 8);
+    this.news.unshift({
+      headline: `✍️ CONTRACT RENEWED: ${player.name} signs a ${player.contractYears}-year extension with ${this.myClub.name}!`,
+      date: this.getFormattedDate(),
+      category: 'SQUAD'
+    });
+    this.save();
+    return { ok: true, message: `${player.name} extended to ${player.contractYears} years (€${(signingFee / 1000000).toFixed(2)}M bonus).` };
   }
 
   compareStandings(a, b) {
@@ -1284,7 +1330,8 @@ class CareerState {
         }
       });
 
-      const sorted = [...this.uclStandings].sort((a, b) => b.pts - a.pts || b.gd - a.gd || b.gf - a.gf);
+      this.uclStandings.sort((a, b) => this.compareStandings(a, b));
+      const sorted = this.uclStandings;
       const top8 = sorted.slice(0, 8).map(s => this.clubs.find(c => c.id === s.clubId));
       this.uclTree.top8Clubs = top8;
 
@@ -1377,7 +1424,8 @@ class CareerState {
         }
       });
 
-      const sortedUel = [...this.uelStandings].sort((a, b) => b.pts - a.pts || b.gd - a.gd || b.gf - a.gf);
+      this.uelStandings.sort((a, b) => this.compareStandings(a, b));
+      const sortedUel = this.uelStandings;
       const top7 = sortedUel.slice(0, 7).map(s => this.clubs.find(c => c.id === s.clubId));
       this.uelTree.top7Clubs = top7;
 
@@ -2411,6 +2459,58 @@ class CareerState {
       }
     });
 
+    // Player Contract Countdowns & Expirations (Secret Code Icons have permanent contracts)
+    const expiredNotices = [];
+    const expiringSoonNotices = [];
+    this.players.forEach(p => {
+      if (!p || p.clubId === 'FREE_AGENT' || p.clubId === 'ICON_XI') return;
+      if (p.isSecretLegend || p.permanentContract) {
+        p.permanentContract = true;
+        p.contractYears = null;
+        return;
+      }
+      p.contractYears = (Number.isFinite(Number(p.contractYears)) ? Number(p.contractYears) : 2) - 1;
+      if (p.contractYears <= 0) {
+        if (p.clubId === this.myClubId) {
+          expiredNotices.push(`${p.name} (${p.pos}, ${p.ovr} OVR) left on a free transfer after contract expiry.`);
+          p.clubId = 'FREE_AGENT';
+          p.contractYears = 0;
+          p.isTransferListed = false;
+          p.isLoanListed = false;
+          p.isLoaned = false;
+          p.loanClub = null;
+          this.starters = (this.starters || []).filter(s => s.id !== p.id);
+          this.bench = (this.bench || []).filter(b => b.id !== p.id);
+          this.incomingOffers = (this.incomingOffers || []).filter(o => o.playerId !== p.id);
+        } else {
+          // AI clubs renew ~70% of expiring players to keep squads balanced; ~30% become Free Agents
+          if (Math.random() < 0.70) {
+            p.contractYears = 2 + Math.floor(Math.random() * 3);
+          } else {
+            p.clubId = 'FREE_AGENT';
+            p.contractYears = 0;
+          }
+        }
+      } else if (p.contractYears === 1 && p.clubId === this.myClubId) {
+        expiringSoonNotices.push(`${p.name} (${p.pos}, ${p.ovr} OVR) has 1 year remaining on his contract.`);
+      }
+    });
+
+    if (expiredNotices.length > 0) {
+      this.news.unshift({
+        headline: `CONTRACT EXPIRED: ${expiredNotices[0]}`,
+        date: this.getFormattedDate(),
+        category: 'CONTRACTS'
+      });
+    }
+    if (expiringSoonNotices.length > 0) {
+      this.news.unshift({
+        headline: `CONTRACT WARNING: ${expiringSoonNotices[0]}`,
+        date: this.getFormattedDate(),
+        category: 'CONTRACTS'
+      });
+    }
+
     // Re-initialize all tables and fixtures for the new season
     this.previousSeasonStandings = previousSeasonStandings;
     this.initLeagueTable();
@@ -2428,7 +2528,7 @@ class CareerState {
       title: `Welcome to Season ${this.season}!`,
       sender: 'Board of Directors',
       date: this.getFormattedDate(),
-      body: `Congratulations on completing the ${this.seasonHistory[0]?.season || 'previous'} season! You finished #${userFinishPos} — the board has granted €${(prizeMoney / 1000000).toFixed(0)}M in prize money. Good luck for ${this.season}!${retiredNotices.length ? '\n\nEnd-of-Season Retirements:\n• ' + retiredNotices.slice(0, 5).join('\n• ') : ''}`
+      body: `Congratulations on completing the ${this.seasonHistory[0]?.season || 'previous'} season! You finished #${userFinishPos} — the board has granted €${(prizeMoney / 1000000).toFixed(0)}M in prize money. Good luck for ${this.season}!${retiredNotices.length ? '\n\nEnd-of-Season Retirements:\n• ' + retiredNotices.slice(0, 5).join('\n• ') : ''}${expiredNotices.length ? '\n\nContracts Ended (Free Agents):\n• ' + expiredNotices.slice(0, 5).join('\n• ') : ''}${expiringSoonNotices.length ? '\n\nExpiring in 1 Year (Renew Soon):\n• ' + expiringSoonNotices.slice(0, 5).join('\n• ') : ''}`
     });
 
       // Reset seasonal sponsor and generate fresh tiered proposals
